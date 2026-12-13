@@ -6,593 +6,167 @@
 <title>NAMAN PRINT PORTAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;font-family:Arial;color:#172538}
-header{background:#12345a;color:white;padding:20px;text-align:center}
-.container{max-width:950px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;margin-bottom:16px;border-radius:12px;box-shadow:0 3px 12px #0001}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fb;font-family:Arial,sans-serif;color:#172538}
+header{background:#12345a;color:#fff;text-align:center;padding:20px}
+main{max-width:950px;margin:18px auto;padding:12px}.card{background:#fff;padding:18px;margin:14px 0;border-radius:12px;box-shadow:0 3px 12px #0001}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd5e0;border-radius:7px;font-size:15px}
-button{background:#1769aa;color:white;border:0;padding:12px 18px;border-radius:7px;margin:4px;cursor:pointer}
-.green{background:#18864b}
-.red{background:#c62828}
-.hidden{display:none}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-td,th{padding:10px;border:1px solid #ddd;text-align:left}
-th{background:#e8f1fa}
-.msg{color:#1769aa;padding:8px}
+button,.link{display:inline-block;background:#1769aa;color:white;border:0;padding:11px 15px;border-radius:7px;margin:4px;cursor:pointer;text-decoration:none}
+.green{background:#18864b}.red{background:#bd3030}.orange{background:#b66b00}.hidden{display:none!important}.msg{color:#1769aa;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}td,th{border:1px solid #ddd;padding:9px;text-align:left}th{background:#e8f1fa}
 </style>
 </head>
 <body>
-
-<header>
-<h2>NAMAN PRINT PORTAL</h2>
-<p>Online Printing & Digital Services</p>
-</header>
-
-<div class="container">
-
-<div class="card" id="authBox">
-<h3>NAMAN PRINT PORTAL LOGIN</h3>
-
-<button onclick="chooseLogin('customer')">Customer Login</button>
-<button class="green" onclick="chooseLogin('admin')">Admin Login</button>
-
-<h3 id="loginTitle">Customer Login</h3>
-
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-
-<button onclick="login()">Login</button>
-<button class="green" id="registerBtn" onclick="register()">New Registration</button>
-
+<header><h1>NAMAN PRINT PORTAL</h1><p>Online Printing &amp; Digital Services</p></header>
+<main>
+<section class="card" id="authBox">
+<h2>Login / Registration</h2>
+<button onclick="setRole('customer')">Customer Login</button>
+<button class="green" onclick="setRole('agent')">Agent Login</button>
+<button class="orange" onclick="setRole('admin')">Admin Login</button>
+<h3 id="roleTitle">Customer Login</h3>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password (कम से कम 6 अक्षर)">
+<div id="agentFields" class="hidden">
+<input id="agentNameInput" placeholder="Agent का पूरा नाम">
+<input id="agentMobileInput" type="tel" placeholder="Agent मोबाइल नंबर">
+</div>
+<button class="green" onclick="login()">Login करें</button>
+<button id="registerButton" onclick="register()">नया Registration</button>
 <p id="authMsg" class="msg"></p>
-</div>
+</section>
 
-<div id="customerBox" class="hidden">
-
-<button class="red" onclick="logout()">Logout</button>
-
-<div class="card">
-<h3>नया ऑर्डर बुक करें</h3>
-
+<section id="customerBox" class="hidden">
+<div class="card"><h2>Customer Dashboard</h2><p id="customerWelcome"></p><button class="red" onclick="logout()">Logout</button></div>
+<div class="card"><h3>नया ऑर्डर</h3>
 <input id="customerName" placeholder="ग्राहक का नाम">
-<input id="mobile" placeholder="मोबाइल नंबर" type="tel">
-
-<select id="service">
-<option value="">Service चुनें</option>
-<option>PAN Card</option>
-<option>Aadhaar Card</option>
-<option>Printout</option>
-<option>Photocopy</option>
-<option>Photo</option>
-<option>Online Form</option>
-<option>Other</option>
-</select>
-
+<input id="mobile" type="tel" placeholder="मोबाइल नंबर">
+<select id="service"><option value="">Service चुनें</option><option>PAN Card</option><option>Aadhaar सहायता</option><option>Printout</option><option>Photocopy</option><option>Photo</option><option>Online Form</option><option>Voter ID</option><option>Farmer ID</option><option>Other</option></select>
 <input id="qty" type="number" min="1" value="1">
-
-<select id="delivery">
-<option>Normal</option>
-<option>Urgent</option>
-</select>
-
+<select id="delivery"><option>Normal</option><option>Urgent</option></select>
 <textarea id="details" placeholder="अन्य जानकारी"></textarea>
-
-<button class="green" onclick="placeOrder()" id="orderBtn">ऑर्डर बुक करें</button>
-<p id="orderMsg" class="msg"></p>
+<button class="green" id="orderButton" onclick="placeOrder()">ऑर्डर बुक करें</button><p id="orderMsg" class="msg"></p>
 </div>
+<div class="card"><h3>मेरे ऑर्डर</h3><button onclick="loadMyOrders()">Refresh</button><div id="myOrderList"></div></div>
+<div class="card"><h3>फोटो / PDF Upload</h3><input id="customerFile" type="file" accept="image/*,.pdf"><button class="green" onclick="uploadFile()">Upload करें</button><p id="fileMsg" class="msg"></p></div>
+</section>
 
-<div class="card">
-  <h3>मेरे ऑर्डर</h3>
-  <button onclick="myOrders()">Refresh Orders</button>
-  <div id="myOrderList"></div>
-</div>
+<section id="agentBox" class="hidden"><div class="card"><h2>Agent Dashboard</h2><p id="agentWelcome"></p><p id="agentStatus"></p><p>Wallet और Commission सुविधा अधिकृत भुगतान/API जोड़ने के बाद चालू होगी।</p><button class="red" onclick="logout()">Logout</button></div></section>
 
-<div class="card">
-  <h3>📁 मेरी फोटो और PDF</h3>
-  <label>फोटो या PDF चुनें</label>
-  <input type="file" id="customerFile" accept="image/*,.pdf">
-  <button class="green" onclick="uploadFile()">Upload करें</button>
-  <p id="fileMsg" class="msg"></p>
-  <div id="fileList"></div>
-</div>
-</div>
-</div>
+<section id="adminBox" class="hidden">
+<div class="card"><h2>Admin Dashboard</h2><button class="red" onclick="logout()">Logout</button></div>
+<div class="card"><h3>Orders</h3><p id="orderCounts"></p><button onclick="loadAllOrders()">Refresh Orders</button><input id="searchBox" placeholder="Order / मोबाइल खोजें" oninput="filterOrders()"><div class="tablewrap"><table><thead><tr><th>Order No.</th><th>Customer</th><th>Mobile</th><th>Service</th><th>Qty</th><th>Status</th><th>Update</th></tr></thead><tbody id="ordersBody"></tbody></table></div><p id="adminMsg" class="msg"></p></div>
+<div class="card"><h3>Agent Approval</h3><p>Agent approval को सुरक्षित बनाने के लिए Supabase में Admin-only RLS policy या server-side function जरूरी है। इस पेज से बिना उस सुरक्षा के approval नहीं किया जाएगा।</p></div>
+</section>
 
-<div id="adminBox" class="hidden">
-
-<button class="red" onclick="logout()">Logout</button>
-
-<div class="card">
-<h3>Admin Dashboard</h3>
-
-<input id="searchOrder"
-placeholder="मोबाइल नंबर या Order Number से Search करें"
-oninput="searchOrders()">
-
-<h3>ऑर्डर रिपोर्ट</h3>
-<p id="pendingCount">Pending: 0</p>
-<p id="completeCount">Completed: 0</p>
-
-<h2 id="totalOrders">कुल ऑर्डर: 0</h2>
-
-<button onclick="loadOrders()">Refresh Orders</button>
-
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Order No.</th>
-<th>Customer</th>
-<th>Mobile</th>
-<th>Service</th>
-<th>Qty</th>
-<th>Status</th>
-<th>Update</th>
-</tr>
-</thead>
-<tbody id="ordersList"></tbody>
-</table>
-</div>
-
-<p id="adminMsg" class="msg"></p>
-</div>
-</div>
-
-</div>
-
+<section class="card"><h2>Digital Services</h2>
+<h3>🌾 UP Farmer ID</h3><a class="link" target="_blank" rel="noopener" href="https://upfr.agristack.gov.in/">Farmer Registry Portal</a>
+<h3>🪪 Instant e-PAN</h3><a class="link" target="_blank" rel="noopener" href="https://www.incometax.gov.in/iec/foportal/">Income Tax Portal</a>
+<h3>NSDL / Protean PAN</h3><a class="link" target="_blank" rel="noopener" href="https://tinpan.proteantech.in/">Protean Portal</a>
+<h3>Voter ID</h3><a class="link" target="_blank" rel="noopener" href="https://voters.eci.gov.in/">Voter Services</a>
+<h3>Ayushman Bharat</h3><a class="link" target="_blank" rel="noopener" href="https://beneficiary.nha.gov.in/">Beneficiary Portal</a>
+<h3>Ration Card / NFSA</h3><a class="link" target="_blank" rel="noopener" href="https://nfsa.gov.in/">NFSA Portal</a>
+</section>
+</main>
 <script>
 const SUPABASE_URL="https://nkcqfrfbxjdklprtbmwb.supabase.co";
 const SUPABASE_KEY="sb_publishable_sNCyxl8c_knUdRd5Zg6UkQ_QFkKwPom";
-
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const ADMIN_EMAIL="omveersinghyadav162@gmail.com";
+const STORAGE_BUCKET="Customer-files"; // Supabase Storage में Bucket ID यही हो तभी रखें
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let role="customer",user=null,allOrders=[];
 
-let currentUser=null;
-let selectedLoginType="customer";
-
-function el(id){
-return document.getElementById(id);
-}
-
-function show(id){
-["authBox","customerBox","adminBox"].forEach(x=>{
-el(x).classList.add("hidden");
-});
-el(id).classList.remove("hidden");
-}
-
-function chooseLogin(type){
-selectedLoginType=type;
-
-if(type==="customer"){
-el("loginTitle").textContent="Customer Login";
-el("authMsg").textContent="ग्राहक अपनी Email और Password डालें।";
-el("registerBtn").classList.remove("hidden");
-}else{
-el("loginTitle").textContent="Admin Login";
-el("authMsg").textContent="Admin अपनी Email और Password डालें।";
-el("registerBtn").classList.add("hidden");
-}
-}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function show(id){["authBox","customerBox","agentBox","adminBox"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function setRole(r){role=r;$("roleTitle").textContent=r==="admin"?"Admin Login":r==="agent"?"Agent Login":"Customer Login";$("agentFields").classList.toggle("hidden",r!=="agent");$("registerButton").classList.toggle("hidden",r==="admin");$("authMsg").textContent=""}
 
 async function register(){
-if(selectedLoginType!=="customer"){
-el("authMsg").textContent="Registration केवल Customer के लिए है।";
-return;
+ if(role==="admin")return;
+ const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+ if(!email||password.length<6){$("authMsg").textContent="Email और कम से कम 6 अक्षर का Password भरें।";return}
+ const metadata={account_type:role};
+ if(role==="agent"){
+  const name=$("agentNameInput").value.trim(),mobile=$("agentMobileInput").value.trim();
+  if(!name||!mobile){$("authMsg").textContent="Agent का नाम और मोबाइल भरें।";return}
+  metadata.full_name=name;metadata.mobile=mobile;
+ }
+ const {data,error}=await db.auth.signUp({email,password,options:{data:metadata}});
+ if(error){$("authMsg").textContent=error.message;return}
+ if(!data.session){$("authMsg").textContent="Registration हुआ। Email confirmation कीजिए, फिर Login करें।";return}
+ user=data.user;
+ if(role==="agent"&&!await createAgentProfile()){await db.auth.signOut();return}
+ await dashboard();
 }
-
-let email=el("email").value.trim();
-let password=el("password").value;
-
-if(!email||password.length<6){
-el("authMsg").textContent="Email और कम से कम 6 अक्षर का Password डालें";
-return;
-}
-
-let {error}=await db.auth.signUp({email,password});
-
-el("authMsg").textContent=error
-?error.message
-:"Registration सफल! Email confirmation की जरूरत हो सकती है।";
-}
-
 async function login(){
-let email=el("email").value.trim();
-let password=el("password").value;
-
-if(!email||!password){
-el("authMsg").textContent="Email और Password भरें।";
-return;
+ const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+ if(!email||!password){$("authMsg").textContent="Email और Password भरें।";return}
+ const isAdmin=email===ADMIN_EMAIL.toLowerCase();
+ if(role==="admin"&&!isAdmin){$("authMsg").textContent="Admin Email सही नहीं है।";return}
+ if(role!=="admin"&&isAdmin){$("authMsg").textContent="Admin Login चुनें।";return}
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){$("authMsg").textContent=error.message;return}
+ user=data.user;await dashboard();
 }
-
-let isAdmin=email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
-
-if(selectedLoginType==="admin"&&!isAdmin){
-el("authMsg").textContent="यह Admin Email नहीं है।";
-return;
+async function createAgentProfile(){
+ const {data,error}=await db.from("agents").select("*").eq("id",user.id).maybeSingle();
+ if(error){$("authMsg").textContent="Agent table/policy error: "+error.message;return false}
+ if(data)return true;
+ const {error:e}=await db.from("agents").insert({id:user.id,full_name:user.user_metadata.full_name,mobile:user.user_metadata.mobile,status:"pending"});
+ if(e){$("authMsg").textContent="Agent profile error: "+e.message;return false}
+ return true;
 }
-
-if(selectedLoginType==="customer"&&isAdmin){
-el("authMsg").textContent="Admin Login बटन से Login करें।";
-return;
-}
-
-let {data,error}=await db.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error){
-el("authMsg").textContent=error.message;
-return;
-}
-
-currentUser=data.user;
-await dashboard();
-}
-
 async function dashboard(){
-if(!currentUser)return;
-
-if(currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
-show("adminBox");
-await loadOrders();
-}else{
-show("customerBox");
-await myOrders();
+ if(!user)return;
+ if((user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()){show("adminBox");await loadAllOrders();return}
+ if(user.user_metadata?.account_type==="agent"){
+  if(!await createAgentProfile())return;
+  const {data,error}=await db.from("agents").select("*").eq("id",user.id).single();
+  if(error){$("authMsg").textContent=error.message;return}
+  show("agentBox");$("agentWelcome").textContent="नमस्ते, "+data.full_name;
+  $("agentStatus").textContent="स्थिति: "+(data.status==="approved"?"Approved":"Admin approval pending");
+  return;
+ }
+ show("customerBox");$("customerWelcome").textContent="Login: "+user.email;await loadMyOrders();
 }
-}
-
+async function logout(){await db.auth.signOut();user=null;show("authBox");setRole("customer")}
 async function placeOrder(){
-let name=el("customerName").value.trim();
-let mobile=el("mobile").value.trim();
-let service=el("service").value;
-let qty=Number(el("qty").value);
-
-if(!name||!mobile||!service||qty<1){
-el("orderMsg").textContent="सभी जरूरी जानकारी भरें";
-return;
+ const name=$("customerName").value.trim(),mobile=$("mobile").value.trim(),service=$("service").value,qty=Number($("qty").value);
+ if(!name||!mobile||!service||qty<1){$("orderMsg").textContent="सभी जरूरी जानकारी भरें।";return}
+ const orderNo="NPP"+Date.now();
+ const payload={order_number:orderNo,order_no:orderNo,customer_name:name,name,mobile,phone:mobile,service_name:service,services:service,qty,delivery:$("delivery").value,details:$("details").value.trim(),user_id:user.id,status:"नया ऑर्डर"};
+ $("orderButton").disabled=true;
+ const {error}=await db.from("orders").insert(payload);
+ $("orderButton").disabled=false;
+ if(error){$("orderMsg").textContent="Order error: "+error.message+" — आपकी orders table के column names जाँचने होंगे।";return}
+ $("orderMsg").textContent="ऑर्डर सेव हुआ: "+orderNo;await loadMyOrders();
 }
-
-let number="NPP"+Date.now();
-
-let order={
-order_number:number,
-customer_name:name,
-mobile:mobile,
-service_name:service,
-order_no:number,
-user_id:currentUser.id,
-name:name,
-phone:mobile,
-qty:qty,
-delivery:el("delivery").value,
-details:el("details").value.trim(),
-services:service,
-status:"नया ऑर्डर"
-};
-
-el("orderBtn").disabled=true;
-
-let {error}=await db.from("orders").insert(order);
-
-el("orderBtn").disabled=false;
-
-if(error){
-el("orderMsg").textContent="Error: "+error.message;
-return;
+async function loadMyOrders(){
+ const {data,error}=await db.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
+ if(error){$("myOrderList").textContent=error.message;return}
+ $("myOrderList").innerHTML=data.length?data.map(o=>`<div class="card"><b>${esc(o.order_number||o.order_no)}</b><br>${esc(o.service_name||o.services)}<br>Status: ${esc(o.status)}</div>`).join(""):"अभी कोई ऑर्डर नहीं है।";
 }
-
-el("orderMsg").textContent="ऑर्डर सफल! Order No: "+number;
-
-el("customerName").value="";
-el("mobile").value="";
-el("service").value="";
-el("qty").value=1;
-el("details").value="";
-
-await myOrders();
+async function loadAllOrders(){
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ if(error){$("adminMsg").textContent=error.message;return}
+ allOrders=data||[];$("orderCounts").textContent="कुल ऑर्डर: "+allOrders.length+" | Pending: "+allOrders.filter(o=>o.status!=="पूरा हुआ").length+" | Completed: "+allOrders.filter(o=>o.status==="पूरा हुआ").length;
+ renderOrders(allOrders);
 }
-
-async function myOrders(){
-if(!currentUser)return;
-
-let {data,error}=await db.from("orders")
-.select("*")
-.eq("user_id",currentUser.id)
-.order("created_at",{ascending:false});
-
-if(error){
-el("myOrderList").textContent=error.message;
-return;
+function renderOrders(rows){
+ $("ordersBody").innerHTML=rows.map(o=>`<tr><td>${esc(o.order_number||o.order_no)}</td><td>${esc(o.customer_name||o.name)}</td><td>${esc(o.mobile||o.phone)}</td><td>${esc(o.service_name||o.services)}</td><td>${esc(o.qty)}</td><td>${esc(o.status)}</td><td><select id="st-${esc(o.id)}"><option>नया ऑर्डर</option><option>स्वीकार किया</option><option>काम जारी</option><option>पूरा हुआ</option><option>रद्द</option></select><button onclick="updateStatus('${esc(o.id)}')">Save</button></td></tr>`).join("");
 }
-
-if(!data.length){
-el("myOrderList").textContent="अभी कोई ऑर्डर नहीं है";
-return;
-}
-
-el("myOrderList").innerHTML=data.map(o=>`
-<div class="card">
-<b>Order:</b> ${safe(o.order_number||o.order_no)}<br>
-<b>Customer:</b> ${safe(o.customer_name||o.name)}<br>
-<b>Service:</b> ${safe(o.service_name||o.services)}<br>
-<b>Qty:</b> ${o.qty||""}<br>
-<b>Status:</b> ${safe(o.status)}
-</div>
-`).join("");
-}
-
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-function searchOrders(){
-const q=el("searchOrder").value.trim().toLowerCase();
-
-const rows=document.querySelectorAll("#ordersList tr");
-
-rows.forEach(row=>{
-row.style.display=row.innerText.toLowerCase().includes(q)?"":"none";
-});
-}
-
-async function loadOrders(){
-let {data,error}=await db.from("orders")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error){
-el("adminMsg").textContent=error.message;
-return;
-}
-
-el("totalOrders").textContent="कुल ऑर्डर: "+data.length;
-
-el("pendingCount").textContent="Pending: "+
-data.filter(o=>o.status!=="पूरा हुआ"&&o.status!=="रद्द").length;
-
-el("completeCount").textContent="Completed: "+
-data.filter(o=>o.status==="पूरा हुआ").length;
-
-el("ordersList").innerHTML=data.map(o=>`
-<tr>
-<td>${safe(o.order_number||o.order_no)}</td>
-<td>${safe(o.customer_name||o.name)}</td>
-<td>${safe(o.mobile||o.phone)}</td>
-<td>${safe(o.service_name||o.services)}</td>
-<td>${o.qty||""}</td>
-<td>${safe(o.status)}</td>
-<td>
-<select id="status${o.id}">
-${["नया ऑर्डर","स्वीकार किया","काम जारी","पूरा हुआ","रद्द"]
-.map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
-</select>
-<button onclick="updateStatus(${Number(o.id)})">Update</button>
-<button onclick="printReceipt(${Number(o.id)})">Print Receipt</button>
-</td>
-</tr>
-`).join("");
-
-searchOrders();
-}
-
-async function printReceipt(id){
-const {data,error}=await db.from("orders")
-.select("*")
-.eq("id",id)
-.single();
-
-if(error){
-alert("Receipt Error: "+error.message);
-return;
-}
-
-const receipt=window.open("","_blank");
-
-if(!receipt){
-alert("Browser में Pop-ups Allow करें");
-return;
-}
-
-receipt.document.write(`
-<html>
-<head>
-<title>NAMAN PRINT RECEIPT</title>
-<style>
-body{font-family:Arial;padding:25px}
-.box{border:2px solid #12345a;padding:20px;max-width:500px;margin:auto}
-h2{text-align:center;color:#12345a}
-hr{border:1px dashed #999}
-p{font-size:16px}
-</style>
-</head>
-<body>
-<div class="box">
-<h2>NAMAN PRINT PORTAL</h2>
-<h3 style="text-align:center">ORDER RECEIPT</h3>
-<hr>
-<p><b>Order No:</b> ${safe(data.order_number||data.order_no)}</p>
-<p><b>Customer:</b> ${safe(data.customer_name||data.name)}</p>
-<p><b>Mobile:</b> ${safe(data.mobile||data.phone)}</p>
-<p><b>Service:</b> ${safe(data.service_name||data.services)}</p>
-<p><b>Quantity:</b> ${data.qty||1}</p>
-<p><b>Delivery:</b> ${safe(data.delivery)}</p>
-<p><b>Status:</b> ${safe(data.status)}</p>
-<p><b>Details:</b> ${safe(data.details)}</p>
-<hr>
-<p style="text-align:center">Thank You!</p>
-</div>
-<script>window.onload=function(){window.print()}<\/script>
-</body>
-</html>
-`);
-
-receipt.document.close();
-}
-
+function filterOrders(){const q=$("searchBox").value.toLowerCase();renderOrders(allOrders.filter(o=>[o.order_number,o.order_no,o.customer_name,o.name,o.mobile,o.phone].some(v=>String(v||"").toLowerCase().includes(q))))}
 async function updateStatus(id){
-let status=el("status"+id).value;
-
-let {error}=await db.from("orders")
-.update({status})
-.eq("id",id);
-
-if(error){
-el("adminMsg").textContent=error.message;
-return;
+ const status=$("st-"+id).value;const {error}=await db.from("orders").update({status}).eq("id",id);
+ $("adminMsg").textContent=error?"Status error: "+error.message:"Status update हो गया।";if(!error)await loadAllOrders();
 }
-
-el("adminMsg").textContent="Status Update हो गया!";
-await loadOrders();
-}
-
-async function logout(){
-await db.auth.signOut();
-currentUser=null;
-show("authBox");
-chooseLogin("customer");
-el("email").value="";
-el("password").value="";
-el("authMsg").textContent="Logout सफल!";
-}
-
-db.auth.getSession().then(({data,error})=>{
-if(error){
-show("authBox");
-return;
-}
-
-if(data.session){
-currentUser=data.session.user;
-dashboard();
-}else{
-show("authBox");
-}
-});
-
 async function uploadFile(){
-  const file = el("customerFile").files[0];
-
-  if(!currentUser){
-    el("fileMsg").textContent="पहले Login करें";
-    return;
-  }
-
-  if(!file){
-    el("fileMsg").textContent="फोटो या PDF चुनें";
-    return;
-  }
-
-  if(file.size > 10 * 1024 * 1024){
-    el("fileMsg").textContent="फाइल 10 MB से छोटी रखें";
-    return;
-  }
-
-  const allowed = file.type.startsWith("image/") ||
-                  file.type === "application/pdf";
-
-  if(!allowed){
-    el("fileMsg").textContent="केवल फोटो या PDF अपलोड करें";
-    return;
-  }
-
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path = currentUser.id + "/" + Date.now() + "_" + safeName;
-
-  el("fileMsg").textContent="Upload हो रहा है...";
-
-  const {data,error} = await db.storage
-    .from Customer -files
-    .upload(path,file);
-
-  if(error){
-    el("fileMsg").textContent="Error: "+error.message;
-    return;
-  }
-
-  const {data:urlData,error:urlError} = await db.storage
-    .from Customer -files
-    .createSignedUrl(path,3600);
-
-  if(urlError){
-    el("fileMsg").textContent="Download लिंक नहीं बना: "+urlError.message;
-    return;
-  }
-
-  el("fileMsg").innerHTML =
-    "Upload सफल! <a href='"+safe(urlData.signedUrl)+"' target='_blank'>Download करें</a>";
-  el("customerFile").value="";
+ const file=$("customerFile").files[0];if(!file){$("fileMsg").textContent="पहले फाइल चुनें।";return}
+ if(file.size>10*1024*1024){$("fileMsg").textContent="फाइल 10 MB से छोटी रखें।";return}
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=user.id+"/"+Date.now()+"_"+safeName;
+ const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false});
+ $("fileMsg").textContent=error?"Upload error: "+error.message:"फाइल सफलतापूर्वक Upload हुई।";
 }
-
+db.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await dashboard()}});
 </script>
-
-<!-- FARMER ID SERVICE -->
-<section style="background:white;padding:20px;margin:15px;border-radius:12px;box-shadow:0 2px 8px #ccc">
-  <h2>🌾 UP Farmer ID सेवा</h2>
-  <p>अपनी Farmer ID की जानकारी और डाउनलोड के लिए यहाँ जाएँ।</p>
-
-  <a href="https://upfr.agristack.gov.in/"
-     target="_blank"
-     rel="noopener"
-     style="display:block;background:#087d39;color:white;padding:14px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold">
-     Farmer ID पोर्टल खोलें
-  </a>
-
-  <p style="font-size:13px;color:#555">
-    नोट: Farmer ID डाउनलोड सरकारी पोर्टल पर उपलब्धता और सत्यापन के अनुसार होगा।
-  </p>
-</section>
-
-
-  </a>
-</section>
-
-<!-- INSTANT E-PAN E-KYC SERVICE -->
-<section style="background:white;padding:20px;margin:15px;border-radius:12px;box-shadow:0 2px 8px #ccc">
-  <h2>🪪 Instant PAN Card e-KYC</h2>
-  <p>Aadhaar OTP से नया PAN Card बनवाएँ।</p>
-
-  <a href="https://www.incometax.gov.in/iec/foportal/"
-  target="_blank" rel="noopener"
-  style="display:block;background:#087d39;color:white;padding:14px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 0">
-  नया PAN Card Apply करें
-  </a>
-
-  <a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/instant-e-pan"
-  target="_blank" rel="noopener"
-  style="display:block;background:#1769aa;color:white;padding:14px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold">
-  PAN Status / Download e-PAN
-  </a>
-
-  <p style="font-size:13px;color:#555">
-  यह सरकारी मुफ्त सेवा है। Aadhaar से लिंक मोबाइल OTP और DigiLocker की आवश्यकता होती है।
-  </p>
-</section>
-
-<!-- PROTEAN NSDL E-KYC PAN -->
-<section style="background:white;padding:20px;margin:15px;border-radius:12px;box-shadow:0 2px 8px #ccc">
-  <h2>🪪 NSDL / Protean PAN e-KYC</h2>
-  <p>Aadhaar आधारित Paperless e-KYC और e-Sign के माध्यम से PAN आवेदन करें।</p>
-
-  <a href="https://tinpan.proteantech.in/services/pan/pan-index"
-  target="_blank" rel="noopener"
-  style="display:block;background:#087d39;color:white;padding:14px;text-align:center;border-radius:8px;text-decoration:none;font-weight:bold">
-  NSDL PAN e-KYC Apply करें
-  </a>
-
-  <p style="font-size:13px;color:#555">
-  आवेदन के दौरान उपलब्ध होने पर e-KYC / e-Sign Paperless विकल्प चुनें। पात्रता और सरकारी सत्यापन लागू होंगे।
-  </p>
-</section>
-
 </body>
 </html>
