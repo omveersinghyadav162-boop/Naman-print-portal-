@@ -243,6 +243,25 @@ async function uploadFile(){
  $("fileMsg").textContent=error?"Upload error: "+error.message:"फाइल सफलतापूर्वक Upload हुई।";
 }
 db.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await dashboard()}});
+<h3>📱 Mobile Recharge</h3>
+
+<select id="rechargeOperator">
+<option value="">Operator चुनें</option>
+<option>Jio</option>
+<option>Airtel</option>
+<option>Vi</option>
+<option>BSNL</option>
+</select>
+
+<input id="rechargeMobile" type="tel"
+placeholder="मोबाइल नंबर">
+
+<input id="rechargeAmount" type="number"
+placeholder="Recharge Amount (₹)" min="1">
+
+<button class="green" onclick="alert('Recharge API जुड़ने के बाद यह सुविधा चालू होगी।')">
+Recharge करें
+</button>
 </script>
 </body>
 </html>
