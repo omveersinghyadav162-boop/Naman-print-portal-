@@ -262,6 +262,20 @@ placeholder="Recharge Amount (₹)" min="1">
 <button class="green" onclick="alert('Recharge API जुड़ने के बाद यह सुविधा चालू होगी।')">
 Recharge करें
 </button>
+
+<h3>📸 Passport Size Photo Maker</h3>
+<input type="file" id="passportPhoto" accept="image/*">
+<button class="green" onclick="makePassportSheet()">
+फोटो शीट बनाएँ
+</button>
+<canvas id="passportCanvas"
+style="width:100%;max-width:350px;display:block;margin:12px auto;border:1px solid #ddd">
+</canvas>
+<button class="green" onclick="downloadPassportSheet()">
+फोटो डाउनलोड करें
+</button>
+<p id="passportMsg" class="msg"></p>
+
 </script>
 </body>
 </html>
