@@ -38,14 +38,12 @@ th{background:#e8f1fa}
 footer{text-align:center;padding:22px;background:#12345a;color:white;margin-top:20px}
 canvas{width:100%;max-width:500px;border:1px solid #ccc}
 .section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.auth-buttons{display:flex;flex-wrap:wrap;gap:5px}
 @media(max-width:500px){
- header h1{font-size:22px}
- .container{padding:7px}
- .card{padding:13px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .service{padding:10px}
- .service h3{font-size:13px}
- button,.link{padding:10px;font-size:12px}
+header h1{font-size:22px}.container{padding:7px}.card{padding:13px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.service{padding:10px}.service h3{font-size:13px}
+button,.link{padding:10px;font-size:12px}
 }
 </style>
 </head>
@@ -59,18 +57,33 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 
 <div class="container">
 
-<!-- LOGIN -->
+<!-- CUSTOMER AUTH -->
 <section class="card" id="authBox">
-<h2>🔐 Customer Login</h2>
-<p class="small">अपने Gmail पर OTP प्राप्त करके Login करें।</p>
-<label>Gmail Address</label>
-<input id="email" type="email" placeholder="example@gmail.com">
-<button class="green" onclick="sendOTP()">Gmail पर OTP भेजें</button>
+<h2>🔐 Customer Account</h2>
+<p class="small">Gmail और Password से Registration या Login करें।</p>
 
-<div id="otpArea" class="hidden">
-<label>6 अंकों का OTP</label>
-<input id="otp" maxlength="6" inputmode="numeric" placeholder="OTP डालें">
-<button class="green" onclick="verifyOTP()">Verify OTP और Login</button>
+<div id="customerAuth">
+<label>Gmail Address</label>
+<input id="email" type="email" placeholder="example@gmail.com" autocomplete="email">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="कम से कम 6 अक्षर" autocomplete="current-password">
+
+<div class="auth-buttons">
+<button class="green" onclick="customerLogin()">Customer Login</button>
+<button onclick="customerRegister()">New Registration</button>
+</div>
+
+<button class="orange" onclick="forgotPassword()">Forgot Password?</button>
+</div>
+
+<div id="resetBox" class="hidden">
+<h3>🔑 नया Password बनाएँ</h3>
+<label>नया Password</label>
+<input id="newPassword" type="password" placeholder="नया Password डालें">
+<label>Password दोबारा डालें</label>
+<input id="confirmPassword" type="password" placeholder="Password दोबारा डालें">
+<button class="green" onclick="updatePassword()">Password बदलें</button>
 </div>
 
 <hr>
@@ -94,19 +107,12 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <div class="card">
 <h2>📊 Customer Dashboard</h2>
 <div class="stats">
-<div class="stat">
-<div>💰 Wallet Balance</div>
-<b id="balance">₹0</b>
+<div class="stat"><div>💰 Wallet Balance</div><b id="balance">₹0</b></div>
+<div class="stat"><div>📦 My Orders</div><b id="myOrderCount">0</b></div>
 </div>
-<div class="stat">
-<div>📦 My Orders</div>
-<b id="myOrderCount">0</b>
-</div>
-</div>
-<p class="small">Wallet भुगतान और बैलेंस सुविधा Payment Gateway तथा Database से जुड़ने के बाद सक्रिय होगी।</p>
+<p class="small">Wallet भुगतान सुविधा Payment Gateway जुड़ने के बाद सक्रिय होगी।</p>
 </div>
 
-<!-- SERVICES -->
 <div class="card">
 <h2>🌐 Digital Services</h2>
 
@@ -155,14 +161,12 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 </div>
 </div>
 
-<!-- WALLET -->
 <div class="card">
 <h2>💰 Wallet Manage</h2>
 <h3>Balance: ₹<span id="walletBalance">0</span></h3>
 <p class="small">Wallet में पैसा जोड़ने के लिए सुरक्षित Payment Gateway अभी जोड़ा जाना बाकी है।</p>
 </div>
 
-<!-- ORDER -->
 <div class="card" id="orderSection">
 <h2>📝 नया ऑर्डर बुक करें</h2>
 <label>Customer Name</label>
@@ -172,55 +176,35 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <label>Service चुनें</label>
 <select id="service">
 <option value="">सेवा चुनें</option>
-<option>PAN Card सहायता</option>
-<option>Voter ID सहायता</option>
-<option>Farmer ID सहायता</option>
-<option>Aadhaar सहायता</option>
-<option>Ayushman Card</option>
-<option>Ration Card</option>
-<option>Driving Licence</option>
-<option>Income Certificate</option>
-<option>Caste Certificate</option>
-<option>Residence Certificate</option>
-<option>Family ID Services</option>
-<option>Samagra Services</option>
-<option>ABHA Card</option>
-<option>GST Services</option>
-<option>Udyam Registration</option>
-<option>e-Shram Services</option>
-<option>Electricity Bill</option>
-<option>Scholarship Apply Online</option>
-<option>Mobile Recharge</option>
-<option>Passport Size Photo</option>
-<option>Document Print</option>
-<option>PDF Print</option>
-<option>Photo Print</option>
-<option>Online Form</option>
+<option>PAN Card सहायता</option><option>Voter ID सहायता</option>
+<option>Farmer ID सहायता</option><option>Aadhaar सहायता</option>
+<option>Ayushman Card</option><option>Ration Card</option>
+<option>Driving Licence</option><option>Income Certificate</option>
+<option>Caste Certificate</option><option>Residence Certificate</option>
+<option>Family ID Services</option><option>Samagra Services</option>
+<option>ABHA Card</option><option>GST Services</option>
+<option>Udyam Registration</option><option>e-Shram Services</option>
+<option>Electricity Bill</option><option>Scholarship Apply Online</option>
+<option>Mobile Recharge</option><option>Passport Size Photo</option>
+<option>Document Print</option><option>PDF Print</option>
+<option>Photo Print</option><option>Online Form</option>
 <option>Other Services</option>
 </select>
 <label>Quantity</label>
 <input id="qty" type="number" min="1" value="1">
 <label>Delivery</label>
-<select id="delivery">
-<option>Normal</option>
-<option>Urgent</option>
-</select>
+<select id="delivery"><option>Normal</option><option>Urgent</option></select>
 <label>काम की जानकारी</label>
 <textarea id="details" placeholder="कृपया काम की जानकारी लिखें"></textarea>
 <button class="green" onclick="placeOrder()">ऑर्डर बुक करें</button>
 <p id="orderMsg" class="msg"></p>
 </div>
 
-<!-- MY ORDERS -->
 <div class="card">
-<div class="section-head">
-<h2>📦 मेरे ऑर्डर</h2>
-<button onclick="myOrders()">Refresh</button>
-</div>
+<div class="section-head"><h2>📦 मेरे ऑर्डर</h2><button onclick="myOrders()">Refresh</button></div>
 <div id="myOrderList">ऑर्डर देखने के लिए Refresh करें।</div>
 </div>
 
-<!-- UPLOAD -->
 <div class="card">
 <h2>📁 Photo और PDF Upload</h2>
 <input type="file" id="customerFile" accept="image/*,.pdf">
@@ -228,7 +212,6 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <p id="fileMsg" class="msg"></p>
 </div>
 
-<!-- PHOTO STUDIO -->
 <div class="card" id="photoSection">
 <h2>📸 NAMAN PHOTO STUDIO</h2>
 <input type="file" id="passportPhoto" accept="image/*">
@@ -238,7 +221,6 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <p id="photoMsg" class="msg"></p>
 <canvas id="photoCanvas" width="1200" height="1800"></canvas>
 </div>
-
 </section>
 
 <!-- ADMIN -->
@@ -248,26 +230,19 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <p>नमस्ते Admin!</p>
 <button class="red" onclick="logout()">Logout</button>
 </div>
-
 <div class="card">
 <h3>📦 Order Management</h3>
 <input id="searchOrder" placeholder="Order No. या Mobile Search" oninput="searchOrders()">
 <p id="totalOrders"></p>
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>Order No.</th><th>Customer</th><th>Mobile</th>
-<th>Service</th><th>Status</th><th>Update</th>
-</tr>
-</thead>
+<thead><tr><th>Order No.</th><th>Customer</th><th>Mobile</th><th>Service</th><th>Status</th><th>Update</th></tr></thead>
 <tbody id="ordersList"></tbody>
 </table>
 </div>
 <p id="adminMsg" class="msg"></p>
 </div>
 </section>
-
 </div>
 
 <footer>
@@ -281,8 +256,8 @@ const SUPABASE_URL="https://nkcqfrfbxjdklprtbmwb.supabase.co";
 const SUPABASE_KEY="sb_publishable_sNCyxl8c_knUdRd5Zg6UkQ_QFkKwPom";
 const ADMIN_EMAIL="omveersinghyadav162@gmail.com";
 const STORAGE_BUCKET="Customer-files";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let currentUser=null;
 let allOrders=[];
 let photoReady=false;
@@ -296,9 +271,7 @@ function safe(v){
 }
 
 function show(id){
- ["authBox","customerBox","adminBox"].forEach(x=>{
-  el(x).classList.add("hidden");
- });
+ ["authBox","customerBox","adminBox"].forEach(x=>el(x).classList.add("hidden"));
  el(id).classList.remove("hidden");
 }
 
@@ -311,47 +284,128 @@ function openPhoto(){
  el("photoSection").scrollIntoView({behavior:"smooth"});
 }
 
-// CUSTOMER GMAIL OTP
-async function sendOTP(){
+// CUSTOMER REGISTRATION - GMAIL + PASSWORD
+async function customerRegister(){
  const email=el("email").value.trim().toLowerCase();
+ const password=el("password").value;
+
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  el("authMsg").textContent="सही Gmail डालें।";
+  el("authMsg").textContent="कृपया सही Gmail Address डालें।";
   return;
  }
- el("authMsg").textContent="Gmail पर OTP भेजा जा रहा है...";
- const {error}=await db.auth.signInWithOtp({
-  email,
-  options:{shouldCreateUser:true}
+ if(password.length<6){
+  el("authMsg").textContent="Password कम से कम 6 अक्षर का होना चाहिए।";
+  return;
+ }
+ if(email===ADMIN_EMAIL){
+  el("authMsg").textContent="यह Admin Gmail है। Admin Login का उपयोग करें।";
+  return;
+ }
+
+ el("authMsg").textContent="Registration हो रहा है...";
+
+ const {data,error}=await db.auth.signUp({
+  email:email,
+  password:password,
+  options:{
+   emailRedirectTo:window.location.origin+window.location.pathname
+  }
  });
+
  if(error){
-  el("authMsg").textContent="OTP Error: "+error.message;
+  el("authMsg").textContent="Registration Error: "+error.message;
   return;
  }
- el("otpArea").classList.remove("hidden");
- el("authMsg").textContent="OTP भेज दिया गया है। Inbox और Spam देखें।";
+
+ if(data.session){
+  currentUser=data.user;
+  el("authMsg").textContent="Registration सफल!";
+  await dashboard();
+ }else{
+  el("authMsg").textContent="Registration सफल! अपने Gmail Inbox में Confirmation Link खोलें। फिर यहाँ Gmail और Password से Login करें। Spam Folder भी देखें।";
+ }
 }
 
-async function verifyOTP(){
+// CUSTOMER LOGIN
+async function customerLogin(){
  const email=el("email").value.trim().toLowerCase();
- const token=el("otp").value.trim();
+ const password=el("password").value;
 
- if(!email||!/^[0-9]{6}$/.test(token)){
-  el("authMsg").textContent="Gmail और 6 अंकों का OTP भरें।";
+ if(!email||!password){
+  el("authMsg").textContent="Gmail और Password दोनों भरें।";
   return;
  }
 
- el("authMsg").textContent="OTP Verify हो रहा है...";
- const {data,error}=await db.auth.verifyOtp({
-  email,token,type:"email"
- });
+ if(email===ADMIN_EMAIL){
+  el("authMsg").textContent="Admin के लिए नीचे Admin Login का उपयोग करें।";
+  return;
+ }
+
+ el("authMsg").textContent="Customer Login हो रहा है...";
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
 
  if(error){
-  el("authMsg").textContent="OTP Error: "+error.message;
+  el("authMsg").textContent="Login Error: "+error.message;
   return;
  }
 
  currentUser=data.user;
  await dashboard();
+}
+
+// FORGOT PASSWORD
+async function forgotPassword(){
+ const email=el("email").value.trim().toLowerCase();
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  el("authMsg").textContent="पहले अपना सही Gmail Address भरें।";
+  return;
+ }
+
+ el("authMsg").textContent="Password Reset Link भेजा जा रहा है...";
+
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:window.location.origin+window.location.pathname
+ });
+
+ if(error){
+  el("authMsg").textContent="Reset Error: "+error.message;
+  return;
+ }
+
+ el("authMsg").textContent="Password Reset Link आपके Gmail पर भेज दिया गया है। Inbox और Spam देखें।";
+}
+
+// RESET PASSWORD AFTER EMAIL LINK
+async function updatePassword(){
+ const p1=el("newPassword").value;
+ const p2=el("confirmPassword").value;
+
+ if(p1.length<6){
+  el("authMsg").textContent="नया Password कम से कम 6 अक्षर का रखें।";
+  return;
+ }
+ if(p1!==p2){
+  el("authMsg").textContent="दोनों Password एक जैसे नहीं हैं।";
+  return;
+ }
+
+ const {error}=await db.auth.updateUser({password:p1});
+
+ if(error){
+  el("authMsg").textContent="Password Update Error: "+error.message;
+  return;
+ }
+
+ el("authMsg").textContent="Password सफलतापूर्वक बदल गया। अब Login करें।";
+ await db.auth.signOut();
+ currentUser=null;
+ el("resetBox").classList.add("hidden");
+ el("customerAuth").classList.remove("hidden");
+ el("newPassword").value="";
+ el("confirmPassword").value="";
+ show("authBox");
 }
 
 // ADMIN LOGIN
@@ -380,6 +434,18 @@ async function adminLogin(){
  await dashboard();
 }
 
+// AUTH STATE CHANGE: PASSWORD RECOVERY
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  setTimeout(()=>{
+   show("authBox");
+   el("customerAuth").classList.add("hidden");
+   el("resetBox").classList.remove("hidden");
+   el("authMsg").textContent="अब अपना नया Password बनाएँ।";
+  },0);
+ }
+});
+
 // DASHBOARD
 async function dashboard(){
  if(!currentUser)return;
@@ -401,11 +467,12 @@ async function logout(){
  await db.auth.signOut();
  currentUser=null;
  allOrders=[];
- el("otpArea").classList.add("hidden");
- el("otp").value="";
  el("email").value="";
+ el("password").value="";
  el("adminEmail").value="";
  el("adminPassword").value="";
+ el("customerAuth").classList.remove("hidden");
+ el("resetBox").classList.add("hidden");
  show("authBox");
  el("authMsg").textContent="आप Logout हो गए हैं।";
 }
@@ -426,25 +493,17 @@ async function placeOrder(){
  }
 
  const number="NPP"+Date.now();
-
  const row={
-  order_number:number,
-  order_no:number,
-  customer_name:name,
-  name:name,
-  mobile:mobile,
-  phone:mobile,
-  service_name:service,
-  services:service,
-  qty:qty,
-  delivery:el("delivery").value,
+  order_number:number,order_no:number,
+  customer_name:name,name:name,
+  mobile:mobile,phone:mobile,
+  service_name:service,services:service,
+  qty:qty,delivery:el("delivery").value,
   details:el("details").value.trim(),
-  user_id:currentUser.id,
-  status:"नया ऑर्डर"
+  user_id:currentUser.id,status:"नया ऑर्डर"
  };
 
  el("orderMsg").textContent="ऑर्डर सेव हो रहा है...";
-
  const {error}=await db.from("orders").insert(row);
 
  if(error){
@@ -458,7 +517,6 @@ async function placeOrder(){
  el("details").value="";
  el("service").value="";
  el("qty").value="1";
-
  await myOrders();
 }
 
@@ -467,8 +525,7 @@ async function myOrders(){
  if(!currentUser)return;
 
  const {data,error}=await db.from("orders")
- .select("*")
- .eq("user_id",currentUser.id)
+ .select("*").eq("user_id",currentUser.id)
  .order("created_at",{ascending:false});
 
  if(error){
@@ -495,14 +552,12 @@ async function myOrders(){
 // FILE UPLOAD
 async function uploadFile(){
  if(!currentUser)return;
-
  const file=el("customerFile").files[0];
 
  if(!file){
   el("fileMsg").textContent="पहले फाइल चुनें।";
   return;
  }
-
  if(file.size>10*1024*1024){
   el("fileMsg").textContent="फाइल 10 MB से छोटी रखें।";
   return;
@@ -512,7 +567,6 @@ async function uploadFile(){
  const path=currentUser.id+"/"+Date.now()+"_"+clean;
 
  el("fileMsg").textContent="Upload हो रहा है...";
-
  const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file);
 
  if(error){
@@ -520,8 +574,7 @@ async function uploadFile(){
   return;
  }
 
- const {data,error:urlError}=await db.storage.from(STORAGE_BUCKET)
- .createSignedUrl(path,3600);
+ const {data,error:urlError}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(path,3600);
 
  if(urlError){
   el("fileMsg").textContent="Upload सफल, Link Error: "+urlError.message;
@@ -533,7 +586,6 @@ async function uploadFile(){
  a.target="_blank";
  a.rel="noopener";
  a.textContent="फाइल खोलें";
-
  el("fileMsg").textContent="Upload सफल: ";
  el("fileMsg").appendChild(a);
 }
@@ -541,8 +593,7 @@ async function uploadFile(){
 // ADMIN ORDERS
 async function loadOrders(){
  const {data,error}=await db.from("orders")
- .select("*")
- .order("created_at",{ascending:false});
+ .select("*").order("created_at",{ascending:false});
 
  if(error){
   el("adminMsg").textContent="Orders Error: "+error.message;
@@ -577,7 +628,6 @@ function renderOrders(rows){
 
 function searchOrders(){
  const q=el("searchOrder").value.toLowerCase();
-
  renderOrders(allOrders.filter(o=>
  [o.order_number,o.order_no,o.mobile,o.phone,o.customer_name,o.name]
  .some(v=>String(v||"").toLowerCase().includes(q))
@@ -586,10 +636,7 @@ function searchOrders(){
 
 async function updateStatus(id){
  const status=el("status_"+id).value;
-
- const {error}=await db.from("orders")
- .update({status})
- .eq("id",id);
+ const {error}=await db.from("orders").update({status}).eq("id",id);
 
  if(error){
   el("adminMsg").textContent="Status Error: "+error.message;
@@ -603,7 +650,6 @@ async function updateStatus(id){
 // PHOTO STUDIO
 function makePhoto(){
  const file=el("passportPhoto").files[0];
-
  if(!file){
   el("photoMsg").textContent="पहले फोटो चुनें।";
   return;
@@ -615,29 +661,18 @@ function makePhoto(){
  img.onload=()=>{
   const canvas=el("photoCanvas");
   const ctx=canvas.getContext("2d");
-
   canvas.width=1200;
   canvas.height=1800;
-
   ctx.fillStyle="#fff";
   ctx.fillRect(0,0,1200,1800);
 
   const w=340,h=430;
-
   for(let r=0;r<3;r++){
    for(let c=0;c<3;c++){
-    const x=35+c*390;
-    const y=35+r*570;
+    const x=35+c*390,y=35+r*570;
     const scale=Math.max(w/img.width,h/img.height);
-    const sw=w/scale;
-    const sh=h/scale;
-
-    ctx.drawImage(
-     img,
-     (img.width-sw)/2,
-     (img.height-sh)/2,
-     sw,sh,x,y,w,h
-    );
+    const sw=w/scale,sh=h/scale;
+    ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
    }
   }
 
@@ -650,7 +685,6 @@ function makePhoto(){
   el("photoMsg").textContent="फोटो नहीं खुल सकी।";
   URL.revokeObjectURL(url);
  };
-
  img.src=url;
 }
 
@@ -659,14 +693,13 @@ function downloadPhoto(){
   el("photoMsg").textContent="पहले फोटो तैयार करें।";
   return;
  }
-
  const a=document.createElement("a");
  a.download="Naman-Photo-Sheet.png";
  a.href=el("photoCanvas").toDataURL("image/png");
  a.click();
 }
 
-// RESTORE LOGIN SESSION
+// RESTORE SESSION
 async function init(){
  const {data,error}=await db.auth.getSession();
 
