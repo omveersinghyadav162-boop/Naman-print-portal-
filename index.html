@@ -3,45 +3,67 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAMAN PRINT PORTAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;font-family:Arial;color:#172538}
-header{background:#12345a;color:white;text-align:center;padding:22px}
-header h1{margin:0}
-.container{max-width:950px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;margin-bottom:16px;border-radius:12px;box-shadow:0 3px 12px #0001}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd5e0;border-radius:7px;font-size:15px}
-button,.link{display:inline-block;background:#1769aa;color:white;border:0;padding:12px 16px;border-radius:7px;margin:4px;cursor:pointer;text-decoration:none}
+body{margin:0;background:#f1f5fb;font-family:Arial,sans-serif;color:#172538}
+header{background:linear-gradient(135deg,#102d50,#1769aa);color:white;text-align:center;padding:22px 12px}
+header h1{margin:0;font-size:26px}
+header p{margin:7px 0 0;font-size:14px}
+.container{max-width:1100px;margin:18px auto;padding:10px}
+.card{background:white;padding:18px;margin-bottom:16px;border-radius:14px;box-shadow:0 3px 14px #0001}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ccd5e0;border-radius:9px;font-size:15px}
+button,.link{display:inline-block;background:#1769aa;color:white;border:0;padding:12px 16px;border-radius:8px;margin:4px;cursor:pointer;text-decoration:none;font-size:14px}
+button:hover,.link:hover{opacity:.85}
 .green{background:#18864b}.red{background:#c62828}.orange{background:#b66b00}
 .hidden{display:none!important}
 .msg{color:#1769aa;overflow-wrap:anywhere}
-.small{font-size:13px;color:#526579}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.service{border:1px solid #dbe3ed;padding:14px;border-radius:9px}
+.small{font-size:12px;color:#64748b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.service{background:white;border:1px solid #e0e8f1;padding:15px;border-radius:12px}
+.service h3{font-size:16px;margin:8px 0}
+.service .ico{font-size:29px}
+.category-title{border-left:5px solid #1769aa;padding:9px 12px;margin:22px 0 12px}
+.hero{background:linear-gradient(120deg,#12345a,#247fc4);color:white;padding:22px;border-radius:14px;margin-bottom:15px}
+.hero h2{margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eaf3fc;padding:15px;border-radius:10px}
+.stat b{font-size:22px;color:#1769aa}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 td,th{padding:9px;border:1px solid #ddd}
 th{background:#e8f1fa}
-footer{text-align:center;padding:20px;background:#12345a;color:white}
+footer{text-align:center;padding:22px;background:#12345a;color:white;margin-top:20px}
 canvas{width:100%;max-width:500px;border:1px solid #ccc}
+.section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+@media(max-width:500px){
+ header h1{font-size:22px}
+ .container{padding:7px}
+ .card{padding:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .service{padding:10px}
+ .service h3{font-size:13px}
+ button,.link{padding:10px;font-size:12px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>NAMAN PRINT PORTAL</h1>
+<h1>🖨️ NAMAN PRINT PORTAL</h1>
 <p>Online Printing & Digital Services</p>
 <p>सभी डिजिटल सेवाएँ एक ही जगह</p>
 </header>
 
 <div class="container">
 
+<!-- LOGIN -->
 <section class="card" id="authBox">
-<h2>🔐 Customer Gmail Login</h2>
-<label>अपना Gmail डालें</label>
+<h2>🔐 Customer Login</h2>
+<p class="small">अपने Gmail पर OTP प्राप्त करके Login करें।</p>
+<label>Gmail Address</label>
 <input id="email" type="email" placeholder="example@gmail.com">
 <button class="green" onclick="sendOTP()">Gmail पर OTP भेजें</button>
 
@@ -52,61 +74,102 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 </div>
 
 <hr>
-<h3>Admin Login</h3>
+<h3>⚙️ Admin Login</h3>
 <input id="adminEmail" type="email" placeholder="Admin Gmail">
 <input id="adminPassword" type="password" placeholder="Admin Password">
 <button class="orange" onclick="adminLogin()">Admin Login</button>
 <p id="authMsg" class="msg"></p>
 </section>
 
+<!-- CUSTOMER -->
 <section id="customerBox" class="hidden">
-<div class="card">
-<h2>Customer Dashboard</h2>
-<p id="welcome"></p>
+
+<div class="hero">
+<h2>Welcome to NAMAN PRINT PORTAL</h2>
+<p id="welcome">आपका स्वागत है।</p>
+<p>आपकी सभी डिजिटल सेवाएँ एक ही जगह।</p>
 <button class="red" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
-<h2>💰 मेरा Wallet</h2>
-<h3>Wallet Balance: ₹<span id="balance">--</span></h3>
-<p class="small">Wallet की सुरक्षित Database सुविधा अगले चरण में जोड़ेंगे। अभी कोई राशि जमा या खर्च नहीं होगी।</p>
+<h2>📊 Customer Dashboard</h2>
+<div class="stats">
+<div class="stat">
+<div>💰 Wallet Balance</div>
+<b id="balance">₹0</b>
+</div>
+<div class="stat">
+<div>📦 My Orders</div>
+<b id="myOrderCount">0</b>
+</div>
+</div>
+<p class="small">Wallet भुगतान और बैलेंस सुविधा Payment Gateway तथा Database से जुड़ने के बाद सक्रिय होगी।</p>
 </div>
 
+<!-- SERVICES -->
 <div class="card">
-<h2>🌐 Digital Seva</h2>
+<h2>🌐 Digital Services</h2>
+
+<h3 class="category-title">🪪 पहचान और सरकारी सेवाएँ</h3>
 <div class="grid">
+<div class="service"><div class="ico">🪪</div><h3>PAN Card Services</h3><a class="link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🗳️</div><h3>Voter ID Services</h3><a class="link" href="https://voters.eci.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🆔</div><h3>Aadhaar Services</h3><a class="link" href="https://uidai.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🌾</div><h3>Farmer ID Services</h3><a class="link" href="https://upfr.agristack.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">💳</div><h3>Ayushman Card</h3><a class="link" href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🍚</div><h3>Ration Card</h3><a class="link" href="https://nfsa.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🚗</div><h3>Driving Licence</h3><a class="link" href="https://parivahan.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">📄</div><h3>Income / Caste / Residence</h3><a class="link" href="https://edistrict.up.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+</div>
 
-<div class="service"><h3>🌾 Farmer ID</h3><a class="link" href="https://upfr.agristack.gov.in/" target="_blank">Farmer Portal</a></div>
+<h3 class="category-title">🏢 सरकारी और Business Services</h3>
+<div class="grid">
+<div class="service"><div class="ico">🏢</div><h3>GST Services</h3><a class="link" href="https://www.gst.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">📋</div><h3>Udyam Registration</h3><a class="link" href="https://udyamregistration.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">👷</div><h3>e-Shram Services</h3><a class="link" href="https://eshram.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">⚡</div><h3>Electricity Bill</h3><a class="link" href="https://uppcl.org/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🎓</div><h3>Scholarship</h3><a class="link" href="https://scholarship.up.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🏦</div><h3>DigiLocker</h3><a class="link" href="https://www.digilocker.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">🛂</div><h3>Passport Services</h3><a class="link" href="https://www.passportindia.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+<div class="service"><div class="ico">📚</div><h3>Admit Card / Exam</h3><a class="link" href="https://www.nta.gov.in/" target="_blank" rel="noopener">Open Portal</a></div>
+</div>
 
-<div class="service"><h3>🪪 PAN Card</h3><a class="link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank">PAN Portal</a></div>
+<h3 class="category-title">💻 अन्य Digital Services</h3>
+<div class="grid">
+<div class="service"><div class="ico">👨‍👩‍👧</div><h3>Family ID</h3><button onclick="selectService('Family ID Services')">Order Now</button></div>
+<div class="service"><div class="ico">🧾</div><h3>Samagra Services</h3><button onclick="selectService('Samagra Services')">Order Now</button></div>
+<div class="service"><div class="ico">❤️</div><h3>ABHA Card</h3><button onclick="selectService('ABHA Card')">Order Now</button></div>
+<div class="service"><div class="ico">🔥</div><h3>Gas Information</h3><button onclick="selectService('Gas Information')">Order Now</button></div>
+<div class="service"><div class="ico">📑</div><h3>RTPS Services</h3><button onclick="selectService('RTPS Services')">Order Now</button></div>
+<div class="service"><div class="ico">🛠️</div><h3>Other Services</h3><button onclick="selectService('Other Services')">Order Now</button></div>
+</div>
 
-<div class="service"><h3>🗳️ Voter ID</h3><a class="link" href="https://voters.eci.gov.in/" target="_blank">Voter Portal</a></div>
-
-<div class="service"><h3>🪪 Aadhaar</h3><a class="link" href="https://uidai.gov.in/" target="_blank">UIDAI Portal</a></div>
-
-<div class="service"><h3>💳 Ayushman Card</h3><a class="link" href="https://beneficiary.nha.gov.in/" target="_blank">Ayushman Portal</a></div>
-
-<div class="service"><h3>🍚 Ration Card</h3><a class="link" href="https://nfsa.gov.in/" target="_blank">NFSA Portal</a></div>
-
-<div class="service"><h3>🚗 Driving Licence</h3><a class="link" href="https://parivahan.gov.in/" target="_blank">Parivahan</a></div>
-
-<div class="service"><h3>📄 Income / Caste / Residence</h3><a class="link" href="https://edistrict.up.gov.in/" target="_blank">e-District UP</a></div>
-
-<div class="service"><h3>🎓 Scholarship</h3><a class="link" href="https://scholarship.up.gov.in/" target="_blank">Scholarship</a></div>
-
-<div class="service"><h3>📋 Admit Card</h3><a class="link" href="https://www.nta.gov.in/" target="_blank">NTA</a></div>
-
-<div class="service"><h3>🏦 DigiLocker</h3><a class="link" href="https://www.digilocker.gov.in/" target="_blank">DigiLocker</a></div>
-
-<div class="service"><h3>🛂 Passport</h3><a class="link" href="https://www.passportindia.gov.in/" target="_blank">Passport</a></div>
-
+<h3 class="category-title">🖨️ NAMAN Special Services</h3>
+<div class="grid">
+<div class="service"><div class="ico">📱</div><h3>Mobile Recharge</h3><button onclick="selectService('Mobile Recharge')">Order Now</button></div>
+<div class="service"><div class="ico">📸</div><h3>Passport Size Photo</h3><button onclick="openPhoto()">Create Photo</button></div>
+<div class="service"><div class="ico">🖨️</div><h3>Document Print</h3><button onclick="selectService('Document Print')">Order Now</button></div>
+<div class="service"><div class="ico">📄</div><h3>PDF Print</h3><button onclick="selectService('PDF Print')">Order Now</button></div>
+<div class="service"><div class="ico">📷</div><h3>Photo Print</h3><button onclick="selectService('Photo Print')">Order Now</button></div>
+<div class="service"><div class="ico">📝</div><h3>Online Form</h3><button onclick="selectService('Online Form')">Order Now</button></div>
 </div>
 </div>
 
+<!-- WALLET -->
 <div class="card">
-<h2>📝 नया ऑर्डर</h2>
-<input id="customerName" placeholder="आपका नाम">
-<input id="mobile" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर">
+<h2>💰 Wallet Manage</h2>
+<h3>Balance: ₹<span id="walletBalance">0</span></h3>
+<p class="small">Wallet में पैसा जोड़ने के लिए सुरक्षित Payment Gateway अभी जोड़ा जाना बाकी है।</p>
+</div>
+
+<!-- ORDER -->
+<div class="card" id="orderSection">
+<h2>📝 नया ऑर्डर बुक करें</h2>
+<label>Customer Name</label>
+<input id="customerName" placeholder="अपना नाम">
+<label>Mobile Number</label>
+<input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर">
+<label>Service चुनें</label>
 <select id="service">
 <option value="">सेवा चुनें</option>
 <option>PAN Card सहायता</option>
@@ -119,25 +182,45 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <option>Income Certificate</option>
 <option>Caste Certificate</option>
 <option>Residence Certificate</option>
-<option>Passport</option>
+<option>Family ID Services</option>
+<option>Samagra Services</option>
+<option>ABHA Card</option>
+<option>GST Services</option>
+<option>Udyam Registration</option>
+<option>e-Shram Services</option>
+<option>Electricity Bill</option>
+<option>Scholarship Apply Online</option>
+<option>Mobile Recharge</option>
+<option>Passport Size Photo</option>
 <option>Document Print</option>
+<option>PDF Print</option>
 <option>Photo Print</option>
 <option>Online Form</option>
 <option>Other Services</option>
 </select>
+<label>Quantity</label>
 <input id="qty" type="number" min="1" value="1">
-<select id="delivery"><option>Normal</option><option>Urgent</option></select>
-<textarea id="details" placeholder="काम की जानकारी"></textarea>
+<label>Delivery</label>
+<select id="delivery">
+<option>Normal</option>
+<option>Urgent</option>
+</select>
+<label>काम की जानकारी</label>
+<textarea id="details" placeholder="कृपया काम की जानकारी लिखें"></textarea>
 <button class="green" onclick="placeOrder()">ऑर्डर बुक करें</button>
 <p id="orderMsg" class="msg"></p>
 </div>
 
+<!-- MY ORDERS -->
 <div class="card">
+<div class="section-head">
 <h2>📦 मेरे ऑर्डर</h2>
 <button onclick="myOrders()">Refresh</button>
-<div id="myOrderList"></div>
+</div>
+<div id="myOrderList">ऑर्डर देखने के लिए Refresh करें।</div>
 </div>
 
+<!-- UPLOAD -->
 <div class="card">
 <h2>📁 Photo और PDF Upload</h2>
 <input type="file" id="customerFile" accept="image/*,.pdf">
@@ -145,20 +228,24 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <p id="fileMsg" class="msg"></p>
 </div>
 
-<div class="card">
+<!-- PHOTO STUDIO -->
+<div class="card" id="photoSection">
 <h2>📸 NAMAN PHOTO STUDIO</h2>
 <input type="file" id="passportPhoto" accept="image/*">
 <button class="green" onclick="makePhoto()">फोटो शीट बनाएँ</button>
 <button onclick="downloadPhoto()">Download</button>
+<p class="small">3 × 3 Passport Photo Sheet</p>
 <p id="photoMsg" class="msg"></p>
 <canvas id="photoCanvas" width="1200" height="1800"></canvas>
 </div>
+
 </section>
 
+<!-- ADMIN -->
 <section id="adminBox" class="hidden">
 <div class="card">
 <h2>⚙️ Admin Dashboard</h2>
-<p>नमस्ते Admin</p>
+<p>नमस्ते Admin!</p>
 <button class="red" onclick="logout()">Logout</button>
 </div>
 
@@ -168,7 +255,12 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 <p id="totalOrders"></p>
 <div class="tablewrap">
 <table>
-<thead><tr><th>Order No.</th><th>Customer</th><th>Mobile</th><th>Service</th><th>Status</th><th>Update</th></tr></thead>
+<thead>
+<tr>
+<th>Order No.</th><th>Customer</th><th>Mobile</th>
+<th>Service</th><th>Status</th><th>Update</th>
+</tr>
+</thead>
 <tbody id="ordersList"></tbody>
 </table>
 </div>
@@ -178,7 +270,11 @@ canvas{width:100%;max-width:500px;border:1px solid #ccc}
 
 </div>
 
-<footer>NAMAN PRINT PORTAL<br>Online Printing & Digital Services</footer>
+<footer>
+<b>NAMAN PRINT PORTAL</b><br>
+Online Printing & Digital Services<br>
+<small>सभी डिजिटल सेवाएँ एक ही जगह</small>
+</footer>
 
 <script>
 const SUPABASE_URL="https://nkcqfrfbxjdklprtbmwb.supabase.co";
@@ -200,11 +296,22 @@ function safe(v){
 }
 
 function show(id){
- ["authBox","customerBox","adminBox"].forEach(x=>el(x).classList.add("hidden"));
+ ["authBox","customerBox","adminBox"].forEach(x=>{
+  el(x).classList.add("hidden");
+ });
  el(id).classList.remove("hidden");
 }
 
-// GMAIL OTP
+function selectService(name){
+ el("service").value=name;
+ el("orderSection").scrollIntoView({behavior:"smooth"});
+}
+
+function openPhoto(){
+ el("photoSection").scrollIntoView({behavior:"smooth"});
+}
+
+// CUSTOMER GMAIL OTP
 async function sendOTP(){
  const email=el("email").value.trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
@@ -221,24 +328,28 @@ async function sendOTP(){
   return;
  }
  el("otpArea").classList.remove("hidden");
- el("authMsg").textContent="Gmail भेज दिया गया है। Inbox और Spam देखें।";
+ el("authMsg").textContent="OTP भेज दिया गया है। Inbox और Spam देखें।";
 }
 
 async function verifyOTP(){
  const email=el("email").value.trim().toLowerCase();
  const token=el("otp").value.trim();
+
  if(!email||!/^[0-9]{6}$/.test(token)){
   el("authMsg").textContent="Gmail और 6 अंकों का OTP भरें।";
   return;
  }
+
  el("authMsg").textContent="OTP Verify हो रहा है...";
  const {data,error}=await db.auth.verifyOtp({
   email,token,type:"email"
  });
+
  if(error){
   el("authMsg").textContent="OTP Error: "+error.message;
   return;
  }
+
  currentUser=data.user;
  await dashboard();
 }
@@ -247,6 +358,7 @@ async function verifyOTP(){
 async function adminLogin(){
  const email=el("adminEmail").value.trim().toLowerCase();
  const password=el("adminPassword").value;
+
  if(email!==ADMIN_EMAIL){
   el("authMsg").textContent="यह Admin Gmail नहीं है।";
   return;
@@ -255,28 +367,36 @@ async function adminLogin(){
   el("authMsg").textContent="Admin Password डालें।";
   return;
  }
+
+ el("authMsg").textContent="Admin Login हो रहा है...";
  const {data,error}=await db.auth.signInWithPassword({email,password});
+
  if(error){
   el("authMsg").textContent="Admin Login Error: "+error.message;
   return;
  }
+
  currentUser=data.user;
  await dashboard();
 }
 
+// DASHBOARD
 async function dashboard(){
  if(!currentUser)return;
+
  if((currentUser.email||"").toLowerCase()===ADMIN_EMAIL){
   show("adminBox");
   await loadOrders();
  }else{
   show("customerBox");
   el("welcome").textContent="नमस्ते, "+currentUser.email;
-  el("balance").textContent="अभी उपलब्ध नहीं";
+  el("balance").textContent="0";
+  el("walletBalance").textContent="0";
   await myOrders();
  }
 }
 
+// LOGOUT
 async function logout(){
  await db.auth.signOut();
  currentUser=null;
@@ -293,51 +413,76 @@ async function logout(){
 // NEW ORDER
 async function placeOrder(){
  if(!currentUser)return;
+
  const name=el("customerName").value.trim();
  const mobile=el("mobile").value.trim();
  const service=el("service").value;
  const qty=Number(el("qty").value);
 
- if(!name||!/^[0-9]{10}$/.test(mobile)||!service||!Number.isInteger(qty)||qty<1){
+ if(!name||!/^[0-9]{10}$/.test(mobile)||!service||
+ !Number.isInteger(qty)||qty<1){
   el("orderMsg").textContent="नाम, सही मोबाइल, सेवा और Quantity भरें।";
   return;
  }
+
  const number="NPP"+Date.now();
+
  const row={
-  order_number:number,order_no:number,
-  customer_name:name,name:name,
-  mobile:mobile,phone:mobile,
-  service_name:service,services:service,
-  qty:qty,delivery:el("delivery").value,
+  order_number:number,
+  order_no:number,
+  customer_name:name,
+  name:name,
+  mobile:mobile,
+  phone:mobile,
+  service_name:service,
+  services:service,
+  qty:qty,
+  delivery:el("delivery").value,
   details:el("details").value.trim(),
-  user_id:currentUser.id,status:"नया ऑर्डर"
+  user_id:currentUser.id,
+  status:"नया ऑर्डर"
  };
+
+ el("orderMsg").textContent="ऑर्डर सेव हो रहा है...";
+
  const {error}=await db.from("orders").insert(row);
+
  if(error){
   el("orderMsg").textContent="Order Error: "+error.message;
   return;
  }
+
  el("orderMsg").textContent="ऑर्डर सफल! Order No: "+number;
  el("customerName").value="";
+ el("mobile").value="";
  el("details").value="";
  el("service").value="";
  el("qty").value="1";
+
  await myOrders();
 }
 
+// CUSTOMER ORDERS
 async function myOrders(){
  if(!currentUser)return;
+
  const {data,error}=await db.from("orders")
- .select("*").eq("user_id",currentUser.id)
+ .select("*")
+ .eq("user_id",currentUser.id)
  .order("created_at",{ascending:false});
+
  if(error){
-  el("myOrderList").textContent=error.message;
+  el("myOrderList").textContent="Orders Error: "+error.message;
   return;
  }
+
+ el("myOrderCount").textContent=(data||[]).length;
+
  if(!data||!data.length){
   el("myOrderList").textContent="अभी कोई ऑर्डर नहीं है।";
   return;
  }
+
  el("myOrderList").innerHTML=data.map(o=>`
  <div class="card">
  <b>Order:</b> ${safe(o.order_number||o.order_no)}<br>
@@ -350,44 +495,60 @@ async function myOrders(){
 // FILE UPLOAD
 async function uploadFile(){
  if(!currentUser)return;
+
  const file=el("customerFile").files[0];
+
  if(!file){
   el("fileMsg").textContent="पहले फाइल चुनें।";
   return;
  }
+
  if(file.size>10*1024*1024){
   el("fileMsg").textContent="फाइल 10 MB से छोटी रखें।";
   return;
  }
+
  const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const path=currentUser.id+"/"+Date.now()+"_"+clean;
+
  el("fileMsg").textContent="Upload हो रहा है...";
+
  const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file);
+
  if(error){
   el("fileMsg").textContent="Upload Error: "+error.message;
   return;
  }
- const {data,error:urlError}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(path,3600);
+
+ const {data,error:urlError}=await db.storage.from(STORAGE_BUCKET)
+ .createSignedUrl(path,3600);
+
  if(urlError){
   el("fileMsg").textContent="Upload सफल, Link Error: "+urlError.message;
   return;
  }
+
  const a=document.createElement("a");
  a.href=data.signedUrl;
  a.target="_blank";
  a.rel="noopener";
  a.textContent="फाइल खोलें";
+
  el("fileMsg").textContent="Upload सफल: ";
  el("fileMsg").appendChild(a);
 }
 
 // ADMIN ORDERS
 async function loadOrders(){
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ const {data,error}=await db.from("orders")
+ .select("*")
+ .order("created_at",{ascending:false});
+
  if(error){
   el("adminMsg").textContent="Orders Error: "+error.message;
   return;
  }
+
  allOrders=data||[];
  renderOrders(allOrders);
  el("totalOrders").textContent="कुल ऑर्डर: "+allOrders.length;
@@ -410,11 +571,13 @@ function renderOrders(rows){
  <option ${o.status==="रद्द"?"selected":""}>रद्द</option>
  </select>
  <button onclick="updateStatus('${safe(o.id)}')">Update</button>
- </td></tr>`).join("");
+ </td>
+ </tr>`).join("");
 }
 
 function searchOrders(){
  const q=el("searchOrder").value.toLowerCase();
+
  renderOrders(allOrders.filter(o=>
  [o.order_number,o.order_no,o.mobile,o.phone,o.customer_name,o.name]
  .some(v=>String(v||"").toLowerCase().includes(q))
@@ -423,11 +586,16 @@ function searchOrders(){
 
 async function updateStatus(id){
  const status=el("status_"+id).value;
- const {error}=await db.from("orders").update({status}).eq("id",id);
+
+ const {error}=await db.from("orders")
+ .update({status})
+ .eq("id",id);
+
  if(error){
   el("adminMsg").textContent="Status Error: "+error.message;
   return;
  }
+
  el("adminMsg").textContent="Status Update हो गया!";
  await loadOrders();
 }
@@ -435,32 +603,54 @@ async function updateStatus(id){
 // PHOTO STUDIO
 function makePhoto(){
  const file=el("passportPhoto").files[0];
+
  if(!file){
   el("photoMsg").textContent="पहले फोटो चुनें।";
   return;
  }
+
  const img=new Image();
  const url=URL.createObjectURL(file);
+
  img.onload=()=>{
   const canvas=el("photoCanvas");
   const ctx=canvas.getContext("2d");
-  canvas.width=1200;canvas.height=1800;
-  ctx.fillStyle="#fff";ctx.fillRect(0,0,1200,1800);
+
+  canvas.width=1200;
+  canvas.height=1800;
+
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,1200,1800);
+
   const w=340,h=430;
-  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
-   const x=35+c*390,y=35+r*570;
-   const scale=Math.max(w/img.width,h/img.height);
-   const sw=w/scale,sh=h/scale;
-   ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
+
+  for(let r=0;r<3;r++){
+   for(let c=0;c<3;c++){
+    const x=35+c*390;
+    const y=35+r*570;
+    const scale=Math.max(w/img.width,h/img.height);
+    const sw=w/scale;
+    const sh=h/scale;
+
+    ctx.drawImage(
+     img,
+     (img.width-sw)/2,
+     (img.height-sh)/2,
+     sw,sh,x,y,w,h
+    );
+   }
   }
+
   photoReady=true;
   el("photoMsg").textContent="फोटो शीट तैयार है।";
   URL.revokeObjectURL(url);
  };
+
  img.onerror=()=>{
   el("photoMsg").textContent="फोटो नहीं खुल सकी।";
   URL.revokeObjectURL(url);
  };
+
  img.src=url;
 }
 
@@ -469,6 +659,7 @@ function downloadPhoto(){
   el("photoMsg").textContent="पहले फोटो तैयार करें।";
   return;
  }
+
  const a=document.createElement("a");
  a.download="Naman-Photo-Sheet.png";
  a.href=el("photoCanvas").toDataURL("image/png");
@@ -477,12 +668,21 @@ function downloadPhoto(){
 
 // RESTORE LOGIN SESSION
 async function init(){
- const {data}=await db.auth.getSession();
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  show("authBox");
+  return;
+ }
+
  if(data.session){
   currentUser=data.session.user;
   await dashboard();
- }else show("authBox");
+ }else{
+  show("authBox");
+ }
 }
+
 init();
 </script>
 </body>
