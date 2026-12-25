@@ -5,7 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAMAN PRINT PORTAL</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5fb;font-family:Arial,sans-serif;color:#172538}
@@ -31,19 +34,22 @@ button,.link{display:inline-block;background:#1769aa;color:white;border:0;paddin
 .auth-buttons{display:flex;flex-wrap:wrap;gap:5px}
 footer{text-align:center;padding:24px;background:#12345a;color:white;margin-top:20px}
 canvas{max-width:100%;height:auto;border:1px solid #ccd5e0;margin-top:10px;background:white}
-.preview{max-width:220px;max-height:260px;object-fit:contain;border:1px solid #ddd}
 .control{background:#f3f7fc;padding:12px;border-radius:10px;margin:10px 0}
-label{font-size:14px;font-weight:bold}
+label{font-size:14px;font-weight:bold;display:block}
+input[type=range]{padding:0}
 @media(max-width:500px){
-header h1{font-size:21px}.container{padding:6px}.card{padding:12px}
+header h1{font-size:21px}
+.container{padding:6px}
+.card{padding:12px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.service{padding:9px}.service h3{font-size:13px}
+.service{padding:9px}
+.service h3{font-size:13px}
 button,.link{padding:9px;font-size:11px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>🖨️ NAMAN PRINT PORTAL</h1>
 <p>Online Printing & Digital Services</p>
@@ -56,22 +62,30 @@ button,.link{padding:9px;font-size:11px}
 <section class="card" id="authBox">
 <h2>🔐 Customer Login / Registration</h2>
 <p class="small">Gmail और Password से अकाउंट बनाएँ।</p>
+
 <label>Gmail Address</label>
 <input id="email" type="email" placeholder="example@gmail.com">
+
 <label>Password</label>
 <input id="password" type="password" placeholder="कम से कम 6 अक्षर">
+
 <div class="auth-buttons">
 <button class="green" onclick="customerLogin()">Customer Login</button>
 <button onclick="customerRegister()">New Registration</button>
 </div>
+
 <button class="orange" onclick="forgotPassword()">Forgot Password</button>
+
 <hr>
 <h2>⚙️ Admin Login</h2>
 <input id="adminEmail" type="email" placeholder="Admin Gmail">
 <input id="adminPassword" type="password" placeholder="Admin Password">
+
 <button class="orange" onclick="adminLogin()">Admin Login</button>
 <button onclick="adminForgotPassword()">Admin Forgot Password</button>
+
 <p id="authMsg" class="msg"></p>
+
 <div id="resetBox" class="hidden">
 <h3>नया Password बनाएँ</h3>
 <input id="newPassword" type="password" placeholder="नया Password">
@@ -82,6 +96,7 @@ button,.link{padding:9px;font-size:11px}
 
 <!-- CUSTOMER -->
 <section id="customerBox" class="hidden">
+
 <div class="hero">
 <h2>नमस्ते! NAMAN PRINT PORTAL में आपका स्वागत है।</h2>
 <p id="welcome"></p>
@@ -108,45 +123,82 @@ button,.link{padding:9px;font-size:11px}
 <div class="card">
 <h2>🖨️ NAMAN Special Services</h2>
 <div class="grid">
-<div class="service"><div class="ico">📸</div><h3>Passport Photo Studio</h3>
-<button class="green" onclick="openPhoto()">Create Photo</button></div>
-<div class="service"><div class="ico">🖨️</div><h3>Document Print</h3>
-<input type="file" accept="image/*,.pdf" onchange="printDocument(this)"></div>
-<div class="service"><div class="ico">📄</div><h3>PDF Print</h3>
-<input type="file" accept=".pdf" onchange="printDocument(this)"></div>
-<div class="service"><div class="ico">📷</div><h3>Photo Print</h3>
-<input type="file" accept="image/*" onchange="printDocument(this)"></div>
-<div class="service"><div class="ico">📱</div><h3>Mobile Recharge</h3>
-<p class="small">अधिकृत Recharge API जुड़ने पर चालू होगा।</p></div>
-<div class="service"><div class="ico">💳</div><h3>Wallet / Add Money</h3>
-<p class="small">Payment Gateway जुड़ने पर चालू होगा।</p></div>
-<div class="service"><div class="ico">🆔</div><h3>Finger PAN Distributor</h3>
+
+<div class="service">
+<div class="ico">📸</div>
+<h3>Passport Photo Studio</h3>
+<button class="green" onclick="openPhoto()">Create Photo</button>
+</div>
+
+<div class="service">
+<div class="ico">🖨️</div>
+<h3>Document Print</h3>
+<input type="file" accept="image/*,.pdf" onchange="printDocument(this)">
+</div>
+
+<div class="service">
+<div class="ico">📄</div>
+<h3>PDF Print</h3>
+<input type="file" accept=".pdf" onchange="printDocument(this)">
+</div>
+
+<div class="service">
+<div class="ico">📷</div>
+<h3>Photo Print</h3>
+<input type="file" accept="image/*" onchange="printDocument(this)">
+</div>
+
+<div class="service">
+<div class="ico">📱</div>
+<h3>Mobile Recharge</h3>
+<p class="small">अधिकृत Recharge API जुड़ने पर चालू होगा।</p>
+</div>
+
+<div class="service">
+<div class="ico">💳</div>
+<h3>Wallet / Add Money</h3>
+<p class="small">Payment Gateway जुड़ने पर चालू होगा।</p>
+</div>
+
+<div class="service">
+<div class="ico">🆔</div>
+<h3>Finger PAN Distributor</h3>
 <p class="small">अपने Distributor ID से अधिकृत सेवा के लिए संपर्क करें।</p>
-<button onclick="serviceRequest('Finger PAN Distributor Service')">Request Service</button></div>
-<div class="service"><div class="ico">📝</div><h3>Other Online Form</h3>
-<button onclick="serviceRequest('Other Online Form')">Request Service</button></div>
+<button onclick="serviceRequest('Finger PAN Distributor Service')">Request Service</button>
+</div>
+
+<div class="service">
+<div class="ico">📝</div>
+<h3>Other Online Form</h3>
+<button onclick="serviceRequest('Other Online Form')">Request Service</button>
+</div>
+
 </div>
 </div>
 
 <!-- PHOTO STUDIO -->
 <div class="card" id="photoSection">
-<h2>📸 NAMAN PHOTO STUDIO</h2>
-<p class="small">फोटो चुनें, Crop करें, रंग चुनें और शीट बनाएँ।</p>
+<h2>📸 NAMAN AI PHOTO STUDIO</h2>
+<p class="small">फोटो चुनें, AI से बैकग्राउंड हटाएँ, नया रंग लगाएँ और प्रिंट शीट बनाएँ।</p>
 
 <label>अपनी फोटो चुनें</label>
 <input type="file" id="passportPhoto" accept="image/*">
 
 <div class="control">
-<label>Photo Zoom</label>
+<label>🔍 Photo Zoom</label>
 <input type="range" id="zoom" min="100" max="250" value="100">
-<label>Horizontal Crop</label>
+
+<label>↔️ Horizontal Crop</label>
 <input type="range" id="moveX" min="-100" max="100" value="0">
-<label>Vertical Crop</label>
+
+<label>↕️ Vertical Crop</label>
 <input type="range" id="moveY" min="-100" max="100" value="0">
+
+<button class="dark" onclick="resetCrop()">Reset Crop</button>
 </div>
 
 <div class="control">
-<label>Background Colour</label>
+<label>🎨 Background Colour चुनें</label>
 <select id="bgColor">
 <option value="#ffffff">White</option>
 <option value="#add8ff">Light Blue</option>
@@ -156,9 +208,9 @@ button,.link{padding:9px;font-size:11px}
 <option value="#ffff00">Yellow</option>
 <option value="#f5d6b4">Light Cream</option>
 <option value="#000000">Black</option>
+<option value="#808080">Grey</option>
 </select>
-<p class="small">Background बदलने का सामान्य विकल्प नीचे है। बेहतर परिणाम के लिए सादा बैकग्राउंड वाली फोटो लें।</p>
-<label><input type="checkbox" id="removeBg" style="width:auto"> कोने के समान रंग को हटाकर चुना रंग लगाएँ (साधारण अनुमान)</label>
+<p id="aiStatus" class="msg">AI मॉडल फोटो चुनने के बाद शुरू होगा।</p>
 </div>
 
 <div class="control">
@@ -167,6 +219,7 @@ button,.link{padding:9px;font-size:11px}
 <option value="A4">A4 Sheet</option>
 <option value="4x6">4 × 6 Inch Sheet</option>
 </select>
+
 <label>Photo Quantity</label>
 <select id="photoCount">
 <option value="4">4 Photos</option>
@@ -183,9 +236,10 @@ button,.link{padding:9px;font-size:11px}
 <button class="green" onclick="makePhoto()">फोटो शीट बनाएँ</button>
 <button onclick="downloadPhoto()">JPG Download</button>
 <button class="orange" onclick="printPhoto()">Print Sheet</button>
+
 <p id="photoMsg" class="msg"></p>
 <canvas id="photoCanvas" width="2480" height="3508"></canvas>
-<p class="small">A4 शीट 300 DPI पर तैयार होती है। 4×6 शीट 300 DPI पर तैयार होती है।</p>
+<p class="small">A4 और 4×6 शीट 300 DPI पर बनाई जाती है। 4×6 पर चुनी गई संख्या के अनुसार फोटो का आकार समायोजित होगा।</p>
 </div>
 
 <!-- UPLOAD -->
@@ -196,6 +250,7 @@ button,.link{padding:9px;font-size:11px}
 <button class="green" onclick="uploadFile()">Upload करें</button>
 <p id="fileMsg" class="msg"></p>
 </div>
+
 </section>
 
 <!-- ADMIN -->
@@ -208,6 +263,7 @@ button,.link{padding:9px;font-size:11px}
 <button class="red" onclick="logout()">Logout</button>
 </div>
 </section>
+
 </div>
 
 <footer>
@@ -225,9 +281,13 @@ const ADMIN_EMAIL="omveersinghyadav162@gmail.com";
 const STORAGE_BUCKET="Customer-files";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let currentUser=null;
 let photoReady=false;
 let loadedImage=null;
+let selfieModel=null;
+let segmentationMask=null;
+let aiBusy=false;
 
 function el(id){return document.getElementById(id)}
 
@@ -286,25 +346,38 @@ const services=[
 function renderServices(){
  const area=el("serviceArea");
  area.innerHTML="";
+
  services.forEach(group=>{
   const heading=document.createElement("h3");
   heading.className="category-title";
   heading.textContent=group.category;
   area.appendChild(heading);
+
   const grid=document.createElement("div");
   grid.className="grid";
+
   group.items.forEach(item=>{
    const box=document.createElement("div");
    box.className="service";
+
    const ico=document.createElement("div");
-   ico.className="ico";ico.textContent=item[0];
-   const h=document.createElement("h3");h.textContent=item[1];
+   ico.className="ico";
+   ico.textContent=item[0];
+
+   const h=document.createElement("h3");
+   h.textContent=item[1];
+
    const a=document.createElement("a");
-   a.className="link";a.href=item[2];a.target="_blank";a.rel="noopener";
+   a.className="link";
+   a.href=item[2];
+   a.target="_blank";
+   a.rel="noopener";
    a.textContent="Open Portal";
+
    box.append(ico,h,a);
    grid.appendChild(box);
   });
+
   area.appendChild(grid);
  });
 }
@@ -314,90 +387,157 @@ renderServices();
 async function customerRegister(){
  const email=el("email").value.trim().toLowerCase();
  const password=el("password").value;
+
  if(!email||!email.includes("@"))return authMessage("सही Gmail डालें।");
  if(password.length<6)return authMessage("Password कम से कम 6 अक्षर रखें।");
  if(email===ADMIN_EMAIL)return authMessage("Admin Gmail से Admin Login करें।");
+
  authMessage("Registration हो रहा है...");
- const {data,error}=await db.auth.signUp({email,password,
- options:{emailRedirectTo:location.origin+location.pathname}});
+
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{emailRedirectTo:location.origin+location.pathname}
+ });
+
  if(error)return authMessage("Registration Error: "+error.message);
- if(data.session){currentUser=data.user;await dashboard()}
- else authMessage("Registration सफल! Gmail Confirmation Link खोलें। Spam भी देखें।");
+
+ if(data.session){
+  currentUser=data.user;
+  await dashboard();
+ }else{
+  authMessage("Registration सफल! Gmail Confirmation Link खोलें। Spam भी देखें।");
+ }
 }
+
 async function customerLogin(){
  const email=el("email").value.trim().toLowerCase();
  const password=el("password").value;
+
  if(!email||!password)return authMessage("Gmail और Password भरें।");
  if(email===ADMIN_EMAIL)return authMessage("Admin Login का इस्तेमाल करें।");
+
  authMessage("Login हो रहा है...");
+
  const {data,error}=await db.auth.signInWithPassword({email,password});
+
  if(error)return authMessage("Login Error: "+error.message);
- currentUser=data.user;await dashboard();
+
+ currentUser=data.user;
+ await dashboard();
 }
+
 async function adminLogin(){
  const email=el("adminEmail").value.trim().toLowerCase();
  const password=el("adminPassword").value;
+
  if(email!==ADMIN_EMAIL)return authMessage("यह Admin Gmail नहीं है।");
  if(!password)return authMessage("Admin Password डालें।");
+
  authMessage("Admin Login हो रहा है...");
+
  const {data,error}=await db.auth.signInWithPassword({email,password});
+
  if(error)return authMessage("Admin Login Error: "+error.message);
- currentUser=data.user;await dashboard();
+
+ currentUser=data.user;
+ await dashboard();
 }
+
 function authMessage(t){el("authMsg").textContent=t}
+
 async function forgotPassword(){
  await sendReset(el("email").value.trim().toLowerCase());
 }
+
 async function adminForgotPassword(){
  const email=el("adminEmail").value.trim().toLowerCase();
  if(email!==ADMIN_EMAIL)return authMessage("सही Admin Gmail डालें।");
  await sendReset(email);
 }
+
 async function sendReset(email){
  if(!email||!email.includes("@"))return authMessage("सही Gmail डालें।");
+
  authMessage("Reset Email भेजा जा रहा है...");
+
  const {error}=await db.auth.resetPasswordForEmail(email,{
- redirectTo:location.origin+location.pathname});
+  redirectTo:location.origin+location.pathname
+ });
+
  if(error)return authMessage("Reset Error: "+error.message);
+
  authMessage("Reset Link Gmail पर भेजा गया। Inbox और Spam देखें।");
 }
+
 async function updatePassword(){
- const p1=el("newPassword").value,p2=el("confirmPassword").value;
+ const p1=el("newPassword").value;
+ const p2=el("confirmPassword").value;
+
  if(p1.length<6)return authMessage("Password कम से कम 6 अक्षर रखें।");
  if(p1!==p2)return authMessage("दोनों Password एक जैसे नहीं हैं।");
+
  const {error}=await db.auth.updateUser({password:p1});
+
  if(error)return authMessage("Password Error: "+error.message);
+
  authMessage("Password बदल गया। अब Login करें।");
- await db.auth.signOut();currentUser=null;
- el("resetBox").classList.add("hidden");show("authBox");
+
+ await db.auth.signOut();
+ currentUser=null;
+
+ el("resetBox").classList.add("hidden");
+ show("authBox");
 }
+
 db.auth.onAuthStateChange((event)=>{
  if(event==="PASSWORD_RECOVERY"){
   setTimeout(()=>{
-   show("authBox");el("resetBox").classList.remove("hidden");
+   show("authBox");
+   el("resetBox").classList.remove("hidden");
    authMessage("नया Password बनाएँ।");
   },0);
  }
 });
+
 async function dashboard(){
  if(!currentUser)return;
+
  if((currentUser.email||"").toLowerCase()===ADMIN_EMAIL){
-  show("adminBox");el("adminWelcome").textContent=currentUser.email;
+  show("adminBox");
+  el("adminWelcome").textContent=currentUser.email;
  }else{
-  show("customerBox");el("welcome").textContent=currentUser.email;
+  show("customerBox");
+  el("welcome").textContent=currentUser.email;
  }
 }
+
 async function logout(){
- await db.auth.signOut();currentUser=null;
- el("email").value="";el("password").value="";
- el("adminEmail").value="";el("adminPassword").value="";
- authMessage("आप Logout हो गए हैं।");show("authBox");
+ await db.auth.signOut();
+ currentUser=null;
+
+ el("email").value="";
+ el("password").value="";
+ el("adminEmail").value="";
+ el("adminPassword").value="";
+
+ authMessage("आप Logout हो गए हैं।");
+ show("authBox");
 }
+
 async function init(){
  const {data,error}=await db.auth.getSession();
- if(error){show("authBox");return}
- if(data.session){currentUser=data.session.user;await dashboard()}
- else show("authBox");
+
+ if(error){
+  show("authBox");
+  return;
+ }
+
+ if(data.session){
+  currentUser=data.session.user;
+  await dashboard();
+ }else{
+  show("authBox");
+ }
 }
 init();
 
@@ -408,152 +548,372 @@ function serviceRequest(service){
 }
 
 // PHOTO STUDIO
-function openPhoto(){el("photoSection").scrollIntoView({behavior:"smooth"})}
+function openPhoto(){
+ el("photoSection").scrollIntoView({behavior:"smooth"});
+}
 
+function resetCrop(){
+ el("zoom").value=100;
+ el("moveX").value=0;
+ el("moveY").value=0;
+ photoReady=false;
+ el("photoMsg").textContent="Crop Reset हो गया। अब दोबारा फोटो शीट बनाएँ।";
+}
+
+// AI MODEL
+async function initAI(){
+ if(selfieModel)return;
+
+ if(typeof SelfieSegmentation==="undefined"){
+  throw new Error("AI मॉडल नहीं मिला। इंटरनेट जाँचें और पेज Reload करें।");
+ }
+
+ selfieModel=new SelfieSegmentation({
+  locateFile:(file)=>{
+   return "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/"+file;
+  }
+ });
+
+ selfieModel.setOptions({
+  modelSelection:1
+ });
+
+ selfieModel.onResults(results=>{
+  try{
+   const mask=document.createElement("canvas");
+   mask.width=loadedImage.width;
+   mask.height=loadedImage.height;
+
+   const mctx=mask.getContext("2d");
+   mctx.drawImage(results.segmentationMask,0,0,mask.width,mask.height);
+
+   segmentationMask=mask;
+   aiBusy=false;
+
+   el("aiStatus").textContent="✅ AI Background तैयार है। अब रंग चुनें।";
+
+   if(window.aiResolve){
+    window.aiResolve();
+    window.aiResolve=null;
+   }
+  }catch(error){
+   aiBusy=false;
+   if(window.aiReject){
+    window.aiReject(error);
+    window.aiReject=null;
+   }
+  }
+ });
+}
+
+async function runAI(){
+ if(aiBusy)throw new Error("AI पहले से काम कर रहा है।");
+
+ aiBusy=true;
+ segmentationMask=null;
+
+ el("aiStatus").textContent="AI व्यक्ति को पहचान रहा है... कृपया प्रतीक्षा करें।";
+
+ try{
+  await initAI();
+
+  await new Promise((resolve,reject)=>{
+   window.aiResolve=resolve;
+   window.aiReject=reject;
+
+   selfieModel.send({image:loadedImage}).catch(error=>{
+    aiBusy=false;
+    window.aiResolve=null;
+    window.aiReject=null;
+    reject(error);
+   });
+  });
+ }catch(error){
+  aiBusy=false;
+  throw error;
+ }
+}
+
+// PHOTO UPLOAD
 el("passportPhoto").addEventListener("change",function(){
  const file=this.files[0];
  if(!file)return;
- if(!file.type.startsWith("image/")){el("photoMsg").textContent="Image फाइल चुनें।";return}
+
+ if(!file.type.startsWith("image/")){
+  el("photoMsg").textContent="कृपया Image फाइल चुनें।";
+  return;
+ }
+
  const url=URL.createObjectURL(file);
  const img=new Image();
- img.onload=()=>{
-  loadedImage=img;photoReady=false;
-  el("photoMsg").textContent="फोटो लोड हो गई। अब सेटिंग चुनें।";
+
+ img.onload=async()=>{
+  loadedImage=img;
+  photoReady=false;
+  segmentationMask=null;
+
+  el("photoMsg").textContent="फोटो लोड हो गई। AI शुरू हो रहा है...";
+  URL.revokeObjectURL(url);
+
+  try{
+   await runAI();
+   el("photoMsg").textContent="AI Background तैयार है। अब Crop और रंग चुनें।";
+  }catch(error){
+   el("aiStatus").textContent="AI Error: "+error.message;
+   el("photoMsg").textContent="AI नहीं चल पाया। इंटरनेट जाँचकर दोबारा कोशिश करें।";
+  }
+ };
+
+ img.onerror=()=>{
+  el("photoMsg").textContent="फोटो नहीं खुली।";
   URL.revokeObjectURL(url);
  };
- img.onerror=()=>{el("photoMsg").textContent="फोटो नहीं खुली।";URL.revokeObjectURL(url)};
+
  img.src=url;
 });
 
+// SETTING CHANGE
+["zoom","moveX","moveY","bgColor","paperSize","photoCount"].forEach(id=>{
+ el(id).addEventListener("input",()=>{
+  photoReady=false;
+ });
+ el(id).addEventListener("change",()=>{
+  photoReady=false;
+ });
+});
+
+// PHOTO SHEET
 function makePhoto(){
- if(!loadedImage){el("photoMsg").textContent="पहले फोटो चुनें।";return}
+ if(!loadedImage){
+  el("photoMsg").textContent="पहले फोटो चुनें।";
+  return;
+ }
+
+ if(!segmentationMask){
+  el("photoMsg").textContent="AI Background तैयार नहीं है। थोड़ी देर प्रतीक्षा करें।";
+  return;
+ }
+
  const paper=el("paperSize").value;
  const count=Number(el("photoCount").value);
- const canvas=el("photoCanvas"),ctx=canvas.getContext("2d");
+ const canvas=el("photoCanvas");
+ const ctx=canvas.getContext("2d");
 
  let W=2480,H=3508;
- if(paper==="4x6"){W=1200;H=1800}
- canvas.width=W;canvas.height=H;
- ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
 
- // Passport photo: approximately 35 x 45 mm
+ if(paper==="4x6"){
+  W=1200;
+  H=1800;
+ }
+
+ canvas.width=W;
+ canvas.height=H;
+
+ ctx.fillStyle="#ffffff";
+ ctx.fillRect(0,0,W,H);
+
  const dpi=300;
- const pw=Math.round(35/25.4*dpi);
- const ph=Math.round(45/25.4*dpi);
- const margin=paper==="A4"?55:35;
- const gap=paper==="A4"?24:18;
  const cols=paper==="A4"?5:2;
- const rows=paper==="A4"?6:3;
- const max=count;
+ const rows=Math.ceil(count/cols);
+ const margin=paper==="A4"?55:25;
+ const gap=paper==="A4"?24:12;
+
+ let pw=Math.round(35/25.4*dpi);
+ let ph=Math.round(45/25.4*dpi);
+
+ const availableW=W-2*margin-(cols-1)*gap;
+ const availableH=H-2*margin-(rows-1)*gap;
+
+ const scale=Math.min(availableW/(cols*pw/cols),availableH/(rows*ph/rows),1);
+
+ pw=Math.floor(pw*scale);
+ ph=Math.floor(ph*scale);
+
  const totalW=cols*pw+(cols-1)*gap;
  const totalH=rows*ph+(rows-1)*gap;
+
  const startX=Math.round((W-totalW)/2);
  const startY=Math.round((H-totalH)/2);
 
- for(let i=0;i<max;i++){
-  const row=Math.floor(i/cols),col=i%cols;
+ for(let i=0;i<count;i++){
+  const row=Math.floor(i/cols);
+  const col=i%cols;
+
   const x=startX+col*(pw+gap);
   const y=startY+row*(ph+gap);
+
   drawPassport(ctx,x,y,pw,ph);
  }
+
  photoReady=true;
+
  el("photoMsg").textContent=paper+" शीट तैयार है। "+count+" फोटो लगाई गई हैं।";
 }
 
+// DRAW PHOTO WITH AI BACKGROUND
 function drawPassport(ctx,x,y,w,h){
  const img=loadedImage;
+
  const zoom=Number(el("zoom").value)/100;
  const mx=Number(el("moveX").value)/100;
  const my=Number(el("moveY").value)/100;
  const bg=el("bgColor").value;
 
  const scale=Math.max(w/img.width,h/img.height)*zoom;
- const sw=w/scale,sh=h/scale;
- const maxX=Math.max(0,img.width-sw),maxY=Math.max(0,img.height-sh);
- const sx=maxX/2+mx*maxX/2;
- const sy=maxY/2+my*maxY/2;
 
- const temp=document.createElement("canvas");
- temp.width=w;temp.height=h;
- const t=temp.getContext("2d");
- t.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+ const sw=w/scale;
+ const sh=h/scale;
 
- // Basic corner-colour replacement; not AI background removal.
- if(el("removeBg").checked){
-  const data=t.getImageData(0,0,w,h);
-  const p=data.data;
-  const samples=[
-   [0,0],[w-1,0],[0,h-1],[w-1,h-1]
-  ].map(([a,b])=>{
-   const k=(b*w+a)*4;
-   return [p[k],p[k+1],p[k+2]];
-  });
-  const threshold=55;
-  for(let k=0;k<p.length;k+=4){
-   let matched=false;
-   for(const s of samples){
-    const d=Math.abs(p[k]-s[0])+Math.abs(p[k+1]-s[1])+Math.abs(p[k+2]-s[2]);
-    if(d<threshold){matched=true;break}
-   }
-   if(matched){
-    const c=hexToRgb(bg);
-    p[k]=c.r;p[k+1]=c.g;p[k+2]=c.b;
-   }
-  }
-  t.putImageData(data,0,0);
- }
- ctx.drawImage(temp,x,y);
- ctx.strokeStyle="#cccccc";ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
+ const maxX=Math.max(0,img.width-sw);
+ const maxY=Math.max(0,img.height-sh);
+
+ const sx=Math.max(0,Math.min(maxX,maxX/2+mx*maxX/2));
+ const sy=Math.max(0,Math.min(maxY,maxY/2+my*maxY/2));
+
+ const person=document.createElement("canvas");
+ person.width=w;
+ person.height=h;
+
+ const pctx=person.getContext("2d");
+
+ pctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+
+ // AI segmentation mask
+ pctx.globalCompositeOperation="destination-in";
+ pctx.drawImage(segmentationMask,sx,sy,sw,sh,0,0,w,h);
+ pctx.globalCompositeOperation="source-over";
+
+ // Selected background
+ const finalCanvas=document.createElement("canvas");
+ finalCanvas.width=w;
+ finalCanvas.height=h;
+
+ const fctx=finalCanvas.getContext("2d");
+
+ fctx.fillStyle=bg;
+ fctx.fillRect(0,0,w,h);
+ fctx.drawImage(person,0,0);
+
+ ctx.drawImage(finalCanvas,x,y);
+
+ ctx.strokeStyle="#cccccc";
+ ctx.lineWidth=2;
+ ctx.strokeRect(x,y,w,h);
 }
-function hexToRgb(hex){
- return {r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)};
-}
+
+// DOWNLOAD
 function downloadPhoto(){
- if(!photoReady){el("photoMsg").textContent="पहले फोटो शीट बनाएँ।";return}
+ if(!photoReady){
+  el("photoMsg").textContent="पहले फोटो शीट बनाएँ।";
+  return;
+ }
+
  const a=document.createElement("a");
  a.download="NAMAN-Photo-Sheet.jpg";
- a.href=el("photoCanvas").toDataURL("image/jpeg",0.95);a.click();
+ a.href=el("photoCanvas").toDataURL("image/jpeg",0.95);
+ a.click();
 }
+
+// PRINT PHOTO
 function printPhoto(){
- if(!photoReady){el("photoMsg").textContent="पहले फोटो शीट बनाएँ।";return}
+ if(!photoReady){
+  el("photoMsg").textContent="पहले फोटो शीट बनाएँ।";
+  return;
+ }
+
  const canvas=el("photoCanvas");
  const paper=el("paperSize").value;
  const data=canvas.toDataURL("image/png");
+
  const win=window.open("","_blank");
- if(!win){alert("Popup Allow करें।");return}
- win.document.write(`<!DOCTYPE html><html><head><title>NAMAN Photo Print</title>
- <style>@page{size:${paper==="A4"?"A4":"4in 6in"};margin:0}
+
+ if(!win){
+  alert("Popup Allow करें।");
+  return;
+ }
+
+ win.document.write(`<!DOCTYPE html>
+ <html>
+ <head>
+ <title>NAMAN Photo Print</title>
+ <style>
+ @page{size:${paper==="A4"?"A4":"4in 6in"};margin:0}
  html,body{margin:0;padding:0;width:100%;height:100%}
- img{width:100%;height:100%;object-fit:fill;display:block}</style>
- </head><body><img src="${data}" onload="setTimeout(()=>window.print(),500)"></body></html>`);
+ img{width:100%;height:100%;object-fit:fill;display:block}
+ </style>
+ </head>
+ <body>
+ <img src="${data}" onload="setTimeout(()=>window.print(),500)">
+ </body>
+ </html>`);
+
  win.document.close();
 }
 
 // PRINT DOCUMENT
 function printDocument(input){
- const file=input.files[0];if(!file)return;
+ const file=input.files[0];
+ if(!file)return;
+
  const url=URL.createObjectURL(file);
  const win=window.open(url,"_blank");
- if(!win){alert("Popup Allow करें।");URL.revokeObjectURL(url);return}
- win.onload=()=>{win.focus();win.print()};
+
+ if(!win){
+  alert("Popup Allow करें।");
+  URL.revokeObjectURL(url);
+  return;
+ }
+
+ win.onload=()=>{
+  win.focus();
+  win.print();
+ };
 }
 
 // FILE UPLOAD
 async function uploadFile(){
- if(!currentUser){el("fileMsg").textContent="पहले Login करें।";return}
+ if(!currentUser){
+  el("fileMsg").textContent="पहले Login करें।";
+  return;
+ }
+
  const file=el("customerFile").files[0];
- if(!file){el("fileMsg").textContent="पहले फाइल चुनें।";return}
- if(file.size>10*1024*1024){el("fileMsg").textContent="फाइल 10 MB से छोटी रखें।";return}
+
+ if(!file){
+  el("fileMsg").textContent="पहले फाइल चुनें।";
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  el("fileMsg").textContent="फाइल 10 MB से छोटी रखें।";
+  return;
+ }
+
  const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const path=currentUser.id+"/"+Date.now()+"_"+clean;
+
  el("fileMsg").textContent="Upload हो रहा है...";
+
  const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file);
- if(error){el("fileMsg").textContent="Upload Error: "+error.message;return}
+
+ if(error){
+  el("fileMsg").textContent="Upload Error: "+error.message;
+  return;
+ }
+
  const {data,error:urlError}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(path,3600);
- if(urlError){el("fileMsg").textContent="Upload सफल, Link Error: "+urlError.message;return}
+
+ if(urlError){
+  el("fileMsg").textContent="Upload सफल, Link Error: "+urlError.message;
+  return;
+ }
+
  const a=document.createElement("a");
- a.href=data.signedUrl;a.target="_blank";a.rel="noopener";
+ a.href=data.signedUrl;
+ a.target="_blank";
+ a.rel="noopener";
  a.textContent="अपनी फाइल खोलें";
+
  el("fileMsg").textContent="Upload सफल: ";
  el("fileMsg").appendChild(a);
 }
