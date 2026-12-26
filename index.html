@@ -633,7 +633,9 @@ async function initAI(){
     const confidence=rawData.data[i]/255;
 
     // Soft transition for hair and shoulder edges
-    let alpha=(confidence-0.12)/(0.88-0.12);
+    let alpha=(confidence-0.45)/(0.75-0.45);
+alpha=Math.max(0,Math.min(1,alpha));
+alpha=alpha*alpha*(3-2*alpha);
     alpha=Math.max(0,Math.min(1,alpha));
 
     // Smoothstep
