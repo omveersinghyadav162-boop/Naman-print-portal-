@@ -586,7 +586,8 @@ function getPhotoDimensions(){
  return type==="stamp"?{w:25,h:30}:{w:35,h:45};
 }
 
-/* AI SEGMENTATION */
+/* IMPROVED AI SEGMENTATION - HAIR & EDGE REFINEMENT */
+
 async function initAI(){
  if(selfieModel)return;
 
@@ -595,11 +596,13 @@ async function initAI(){
  }
 
  selfieModel=new SelfieSegmentation({
-  locateFile:file=>
+  locateFile:file =>
    "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/"+file
  });
 
- selfieModel.setOptions({modelSelection:1});
+ selfieModel.setOptions({
+  modelSelection:1
+ });
 
  selfieModel.onResults(results=>{
   try{
@@ -608,38 +611,50 @@ async function initAI(){
    const w=loadedImage.naturalWidth;
    const h=loadedImage.naturalHeight;
 
-   const maskCanvas=document.createElement("canvas");
-   maskCanvas.width=w;
-   maskCanvas.height=h;
+   // Original AI mask
+   const raw=document.createElement("canvas");
+   raw.width=w;
+   raw.height=h;
 
-   const mctx=maskCanvas.getContext("2d",{willReadFrequently:true});
-   mctx.drawImage(results.segmentationMask,0,0,w,h);
+   const rctx=raw.getContext("2d",{willReadFrequently:true});
+   rctx.drawImage(results.segmentationMask,0,0,w,h);
 
-   const imageData=mctx.getImageData(0,0,w,h);
-   const pixels=imageData.data;
+   const rawData=rctx.getImageData(0,0,w,h);
+   const mask=document.createElement("canvas");
+   mask.width=w;
+   mask.height=h;
 
-   for(let i=0;i<pixels.length;i+=4){
-    const confidence=pixels[i]/255;
+   const mctx=mask.getContext("2d");
 
-    let a=(confidence-0.25)/(0.75-0.25);
-    a=Math.max(0,Math.min(1,a));
-    a=a*a*(3-2*a);
+   const refined=mctx.createImageData(w,h);
 
-    pixels[i]=255;
-    pixels[i+1]=255;
-    pixels[i+2]=255;
-    pixels[i+3]=Math.round(a*255);
+   // Confidence smoothing
+   for(let i=0;i<rawData.data.length;i+=4){
+    const confidence=rawData.data[i]/255;
+
+    // Soft transition for hair and shoulder edges
+    let alpha=(confidence-0.12)/(0.88-0.12);
+    alpha=Math.max(0,Math.min(1,alpha));
+
+    // Smoothstep
+    alpha=alpha*alpha*(3-2*alpha);
+
+    refined.data[i]=255;
+    refined.data[i+1]=255;
+    refined.data[i+2]=255;
+    refined.data[i+3]=Math.round(alpha*255);
    }
 
-   mctx.putImageData(imageData,0,0);
+   mctx.putImageData(refined,0,0);
 
+   // Fine feathering without destroying the original mask
    const soft=document.createElement("canvas");
    soft.width=w;
    soft.height=h;
 
    const sctx=soft.getContext("2d");
-   sctx.filter="blur(0.7px)";
-   sctx.drawImage(maskCanvas,0,0);
+   sctx.filter="blur(0.8px)";
+   sctx.drawImage(mask,0,0);
    sctx.filter="none";
 
    segmentationMask=soft;
@@ -651,6 +666,7 @@ async function initAI(){
    if(window.aiResolve){
     window.aiResolve();
     window.aiResolve=null;
+    window.aiReject=null;
    }
 
   }catch(err){
@@ -658,6 +674,7 @@ async function initAI(){
    if(window.aiReject){
     window.aiReject(err);
     window.aiReject=null;
+    window.aiResolve=null;
    }
   }
  });
@@ -669,7 +686,7 @@ async function runAI(){
  aiBusy=true;
  segmentationMask=null;
 
- el("aiStatus").textContent="AI चेहरा और शरीर पहचान रहा है...";
+ el("aiStatus").textContent="AI बाल, चेहरा और शरीर पहचान रहा है...";
 
  try{
   await initAI();
@@ -691,6 +708,8 @@ async function runAI(){
   throw error;
  }
 }
+
+
 
 /* PHOTO SELECTION */
 el("passportPhoto").addEventListener("change",function(){
@@ -899,8 +918,9 @@ function getCrop(){
 
  return {sx,sy,sw,sh};
 }
+ 
+/* IMPROVED FINAL PHOTO RENDER */
 
-/* DRAW FINAL PHOTO */
 function drawPassport(ctx,x,y,w,h){
  if(!loadedImage)return;
 
@@ -912,9 +932,11 @@ function drawPassport(ctx,x,y,w,h){
 
  const fctx=finalCanvas.getContext("2d");
 
+ // Selected background
  fctx.fillStyle=el("bgColor").value;
  fctx.fillRect(0,0,w,h);
 
+ // Person layer
  const person=document.createElement("canvas");
  person.width=w;
  person.height=h;
@@ -927,6 +949,7 @@ function drawPassport(ctx,x,y,w,h){
   0,0,w,h
  );
 
+ // Apply refined AI mask
  if(segmentationMask){
   pctx.globalCompositeOperation="destination-in";
 
@@ -947,9 +970,6 @@ function drawPassport(ctx,x,y,w,h){
  ctx.lineWidth=Math.max(1,w/200);
  ctx.strokeRect(x,y,w,h);
 }
-
-/* PREVIEW */
-function drawCropPreview(){
  cropCtx.clearRect(0,0,cropPad.width,cropPad.height);
 
  if(!loadedImage){
