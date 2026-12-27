@@ -934,11 +934,9 @@ function drawPassport(ctx,x,y,w,h){
 
  const fctx=finalCanvas.getContext("2d");
 
- // Selected background
  fctx.fillStyle=el("bgColor").value;
  fctx.fillRect(0,0,w,h);
 
- // Person layer
  const person=document.createElement("canvas");
  person.width=w;
  person.height=h;
@@ -951,32 +949,32 @@ function drawPassport(ctx,x,y,w,h){
   0,0,w,h
  );
 
- // Apply refined AI mask
  if(segmentationMask){
   pctx.globalCompositeOperation="destination-in";
-
   pctx.drawImage(
    segmentationMask,
    crop.sx,crop.sy,crop.sw,crop.sh,
    0,0,w,h
   );
-
   pctx.globalCompositeOperation="source-over";
  }
 
  fctx.drawImage(person,0,0);
-
  ctx.drawImage(finalCanvas,x,y);
 
  ctx.strokeStyle="#cccccc";
  ctx.lineWidth=Math.max(1,w/200);
  ctx.strokeRect(x,y,w,h);
 }
+
+/* CROP PREVIEW - FIXED */
+
+function drawCropPreview(){
+
  cropCtx.clearRect(0,0,cropPad.width,cropPad.height);
 
  if(!loadedImage){
   cropCtx.fillStyle="#eee";
-  function drawCropPreview(){
   cropCtx.fillRect(0,0,cropPad.width,cropPad.height);
 
   cropCtx.fillStyle="#64748b";
@@ -1001,8 +999,16 @@ function drawPassport(ctx,x,y,w,h){
   return;
  }
 
- drawPassport(cropCtx,0,0,cropPad.width,cropPad.height);
+ drawPassport(
+  cropCtx,
+  0,0,
+  cropPad.width,
+  cropPad.height
+ );
+
 }
+
+
 
 /* MAKE PHOTO SHEET */
 function makePhoto(){
