@@ -58,11 +58,16 @@ label{font-size:14px;font-weight:bold;display:block}.control{background:#f3f7fc;
 
 <div class="card">
 <h3>🌐 Digital Services</h3>
-<div class="service farmer-card">
-<h3>🌾 मेरा किसान कार्ड (Farmer ID)</h3>
-<p>आधार से जुड़े मोबाइल पर OTP सत्यापन करके सरकारी पोर्टल पर किसान विवरण देखें और उपलब्ध होने पर Farmer ID कार्ड डाउनलोड करें।</p>
-<button class="green" onclick="openFarmerCard()">आधार से किसान कार्ड डाउनलोड करें</button>
-<p class="small">सुरक्षा: आधार नंबर और OTP केवल सरकारी वेबसाइट पर दर्ज करें। NAMAN PRINT PORTAL इन्हें नहीं माँगता और सेव नहीं करता। PDF डाउनलोड की सुविधा सरकारी पोर्टल पर आपकी पात्रता/रिकॉर्ड और उपलब्ध विकल्प पर निर्भर है।</p>
+<div class="service farmer-card" style="border:2px solid #18864b">
+<h3>🌾 AGRISTACK DBT DOWNLOAD</h3>
+<label for="agriAadhaar">UID / Aadhaar Number</label>
+<input id="agriAadhaar" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Enter 12 Digit UID">
+<div class="grid" style="align-items:center">
+ <div class="service"><b>₹10.00</b><p class="small">प्रति सफल डाउनलोड प्रस्तावित शुल्क</p></div>
+ <div><button class="green" onclick="openFarmerCard()">Download AgriStack</button></div>
+</div>
+<p id="agriMsg" class="msg" aria-live="polite"></p>
+<p class="small">आधार नंबर केवल सरकारी वेबसाइट पर दर्ज करें। यह पोर्टल आधार/OTP सेव नहीं करता। अभी Jayprint/AgriStack की अधिकृत API उपलब्ध नहीं है, इसलिए वास्तविक PDF डाउनलोड और Wallet से ₹10 कटौती इस बटन से नहीं होगी।</p>
 </div>
 <div id="serviceArea"></div>
 </div>
@@ -176,7 +181,14 @@ async function logout(){await db.auth.signOut();currentUser=null;show("authBox")
 async function init(){const {data,error}=await db.auth.getSession();if(error)return authMessage(error.message);if(data.session){currentUser=data.session.user;await dashboard()}else show("authBox")}
 
 /* FARMER CARD: Opens the official government portal. Aadhaar/OTP are entered there only. */
-function openFarmerCard(){window.open("https://upfr.agristack.gov.in/farmer-registry-up/#/","_blank","noopener,noreferrer")}
+function openFarmerCard(){
+ const input=el("agriAadhaar"),msg=el("agriMsg");
+ const aadhaar=(input.value||"").replace(/\D/g,"");
+ if(!/^\d{12}$/.test(aadhaar)){msg.textContent="कृपया 12 अंकों का सही आधार नंबर डालें।";return}
+ input.value="";
+ msg.textContent="अभी अधिकृत AgriStack/Jayprint API कनेक्ट नहीं है। कोई Wallet राशि नहीं काटी गई। आगे की प्रक्रिया सरकारी पोर्टल पर करें।";
+ window.open("https://upfr.agristack.gov.in/farmer-registry-up/#/","_blank","noopener,noreferrer");
+}
 
 /* WALLET */
 function openWallet(){el("walletSection").scrollIntoView({behavior:"smooth"});loadWallet()}
