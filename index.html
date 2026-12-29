@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -15,64 +16,89 @@ input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd5e0;
 button,.link{display:inline-block;background:#1769aa;color:white;border:0;padding:11px 14px;border-radius:8px;margin:4px;cursor:pointer;text-decoration:none}
 .green{background:#18864b}.red{background:#c62828}.orange{background:#b66b00}
 .hidden{display:none!important}.msg{color:#1769aa;overflow-wrap:anywhere}
-.small{font-size:12px;color:#64748b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.small{font-size:12px;color:#64748b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .service{border:1px solid #e0e8f1;padding:12px;border-radius:10px;margin:7px 0}
 .hero{background:linear-gradient(120deg,#12345a,#247fc4);color:white;padding:18px;border-radius:12px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#eaf3fc;padding:13px;border-radius:10px}
-label{font-size:14px;font-weight:bold;display:block}.control{background:#f3f7fc;padding:12px;border-radius:10px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eaf3fc;padding:13px;border-radius:10px}
+label{font-size:14px;font-weight:bold;display:block}
+.control{background:#f3f7fc;padding:12px;border-radius:10px;margin:10px 0}
 #cropTouchPreview{width:100%;max-width:350px;height:auto;display:block;margin:10px auto;border:2px solid #1769aa;touch-action:none}
-#photoCanvas{width:100%;height:auto;border:1px solid #ddd}footer{text-align:center;padding:22px;background:#12345a;color:white}
-.farmer-card{border:2px solid #18864b;background:linear-gradient(135deg,#f3fff6,#fff);}
-@media(max-width:500px){.container{padding:6px}.card{padding:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}button,.link{font-size:11px}}
+#photoCanvas{width:100%;height:auto;border:1px solid #ddd}
+footer{text-align:center;padding:22px;background:#12345a;color:white}
+.farmer-card{border:2px solid #18864b;background:linear-gradient(135deg,#f3fff6,#fff)}
+.pvc-preview{width:100%;max-width:360px;aspect-ratio:85.6/54;object-fit:contain;background:white;border:2px solid #1769aa;border-radius:8px;display:block;margin:10px auto}
+@media(max-width:500px){
+ .container{padding:6px}.card{padding:11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ button,.link{font-size:11px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <h2>🖨️ NAMAN PRINT PORTAL</h2>
 <p>Online Printing &amp; Digital Services</p>
 <p>सभी डिजिटल सेवाएँ एक ही जगह</p>
 </header>
+
 <div class="container">
+
+<!-- LOGIN -->
 <section class="card" id="authBox">
 <h3>🔐 Customer Login / Registration</h3>
-<label>Gmail</label><input id="email" type="email" placeholder="Gmail Address" autocomplete="username">
-<label>Password</label><input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<label>Gmail</label>
+<input id="email" type="email" placeholder="Gmail Address" autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
 <button class="green" onclick="customerLogin()">Customer Login</button>
 <button onclick="customerRegister()">New Registration</button>
 <button class="orange" onclick="forgotPassword()">Forgot Password</button>
 <hr>
 <h3>⚙️ Admin Login</h3>
-<input id="adminEmail" type="email" placeholder="Admin Gmail" autocomplete="username">
-<input id="adminPassword" type="password" placeholder="Admin Password" autocomplete="current-password">
+<input id="adminEmail" type="email" placeholder="Admin Gmail">
+<input id="adminPassword" type="password" placeholder="Admin Password">
 <button class="orange" onclick="adminLogin()">Admin Login</button>
 <p id="authMsg" class="msg"></p>
 <div id="resetBox" class="hidden">
-<label>New Password</label><input id="newPassword" type="password" placeholder="New Password">
-<label>Confirm Password</label><input id="confirmPassword" type="password" placeholder="Confirm Password">
+<label>New Password</label>
+<input id="newPassword" type="password">
+<label>Confirm Password</label>
+<input id="confirmPassword" type="password">
 <button onclick="updatePassword()">Password बदलें</button>
 </div>
 </section>
 
+<!-- CUSTOMER DASHBOARD -->
 <section id="customerBox" class="hidden">
-<div class="hero"><h3>NAMAN PRINT PORTAL में आपका स्वागत है!</h3><p id="welcome"></p><button class="red" onclick="logout()">Logout</button></div>
 
+<div class="hero">
+<h3>NAMAN PRINT PORTAL में आपका स्वागत है!</h3>
+<p id="welcome"></p>
+<button class="red" onclick="logout()">Logout</button>
+</div>
+
+<!-- DIGITAL SERVICES -->
 <div class="card">
 <h3>🌐 Digital Services</h3>
-<div class="service farmer-card" style="border:2px solid #18864b">
+
+<div class="service farmer-card">
 <h3>🌾 AGRISTACK DBT DOWNLOAD</h3>
-<label for="agriAadhaar">UID / Aadhaar Number</label>
+<label>UID / Aadhaar Number</label>
 <input id="agriAadhaar" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Enter 12 Digit UID">
-<div class="grid" style="align-items:center">
- <div class="service"><b>₹10.00</b><p class="small">प्रति सफल डाउनलोड प्रस्तावित शुल्क</p></div>
- <div><button class="green" onclick="openFarmerCard()">Download AgriStack</button></div>
+<button class="green" onclick="openFarmerCard()">Open Farmer Registry</button>
+<p id="agriMsg" class="msg"></p>
+<p class="small">आधार नंबर केवल सरकारी वेबसाइट पर दर्ज करें। यह पोर्टल आधार/OTP सेव नहीं करता। वास्तविक Farmer ID डाउनलोड के लिए सरकारी पोर्टल की प्रक्रिया पूरी करें।</p>
 </div>
-<p id="agriMsg" class="msg" aria-live="polite"></p>
-<p class="small">आधार नंबर केवल सरकारी वेबसाइट पर दर्ज करें। यह पोर्टल आधार/OTP सेव नहीं करता। अभी Jayprint/AgriStack की अधिकृत API उपलब्ध नहीं है, इसलिए वास्तविक PDF डाउनलोड और Wallet से ₹10 कटौती इस बटन से नहीं होगी।</p>
-</div>
+
 <div id="serviceArea"></div>
 </div>
 
-<div class="card"><h3>🖨️ Special Services</h3>
+<!-- SPECIAL SERVICES -->
+<div class="card">
+<h3>🖨️ Special Services</h3>
 <div class="grid">
 <div class="service">📸 Passport Photo Studio<button class="green" onclick="openPhoto()">Open Studio</button></div>
 <div class="service">💳 Wallet<button class="green" onclick="openWallet()">Open Wallet</button></div>
@@ -80,235 +106,1046 @@ label{font-size:14px;font-weight:bold;display:block}.control{background:#f3f7fc;
 <div class="service">📱 Mobile Recharge<button onclick="serviceRequest('Mobile Recharge')">Request</button></div>
 <div class="service">🆔 Finger PAN<button onclick="serviceRequest('Finger PAN')">Request</button></div>
 <div class="service">📝 Online Form<button onclick="serviceRequest('Online Form')">Request</button></div>
-</div></div>
+</div>
+</div>
 
-<div class="card" id="walletSection"><h3>💳 NAMAN WALLET</h3>
-<div class="hero">आपका Wallet Balance<h2 id="walletBalance">₹0.00</h2></div>
-<label>रकम (₹10 से ₹50,000)</label><input id="walletAmount" type="number" min="10" max="50000" placeholder="100">
+<!-- FARMER PVC CARD -->
+<div class="card farmer-card" id="farmerPVC">
+<h2>🌾 Farmer ID PVC Card Print</h2>
+<p><b>ATM जैसा PVC कार्ड – ₹25 प्रति कार्ड</b></p>
+<p class="small">कार्ड साइज: 85.6 × 54 mm (CR80)</p>
+
+<label>कितने कार्ड प्रिंट करने हैं?</label>
+<input type="number" id="pvcQty" min="1" max="100" value="1" oninput="pvcTotal()">
+<h3 id="pvcPrice">कुल शुल्क: ₹25.00</h3>
+
+<div class="control">
+<h3>Front Side – कार्ड का आगे का हिस्सा</h3>
+<input type="file" id="pvcFront" accept="image/*" onchange="pvcPreview('pvcFront','pvcFrontPreview')">
+<img id="pvcFrontPreview" class="pvc-preview" alt="Front Preview">
+</div>
+
+<div class="control">
+<h3>Back Side – कार्ड का पीछे का हिस्सा</h3>
+<input type="file" id="pvcBack" accept="image/*" onchange="pvcPreview('pvcBack','pvcBackPreview')">
+<img id="pvcBackPreview" class="pvc-preview" alt="Back Preview">
+</div>
+
+<button class="green" onclick="printPVC('front')">Front Print</button>
+<button class="orange" onclick="printPVC('back')">Back Print</button>
+<p id="pvcMsg" class="msg"></p>
+<p class="small">केवल अपनी असली सरकारी Farmer ID की फोटो अपलोड करें। यह सुविधा कार्ड को PVC आकार में प्रिंट करने के लिए है। PDF को पहले JPG/PNG में बदलकर अपलोड करें।</p>
+</div>
+
+<!-- WALLET -->
+<div class="card" id="walletSection">
+<h3>💳 NAMAN WALLET</h3>
+<div class="hero">
+आपका Wallet Balance
+<h2 id="walletBalance">₹0.00</h2>
+</div>
+<label>रकम (₹10 से ₹50,000)</label>
+<input id="walletAmount" type="number" min="10" max="50000" placeholder="100">
 <button class="green" onclick="payWallet()">PhonePe से भुगतान करें</button>
-<label>Payment UTR Number</label><input id="walletUTR" placeholder="UTR नंबर">
+<label>Payment UTR Number</label>
+<input id="walletUTR" placeholder="UTR नंबर">
 <button class="green" onclick="submitWalletRequest()">Add Money Request</button>
-<p id="walletMsg" class="msg"></p><h4>Wallet History</h4><div id="walletHistory"></div>
+<p id="walletMsg" class="msg"></p>
+<h4>Wallet History</h4>
+<div id="walletHistory"></div>
 </div>
 
+<!-- PHOTO STUDIO -->
 <div class="card" id="photoSection">
-<h2>📸 NAMAN FACE CLEANER STUDIO</h2><p class="small">Background नहीं हटेगा। केवल फोटो की गुणवत्ता बेहतर करें।</p>
-<label>अपनी फोटो चुनें</label><input type="file" id="passportPhoto" accept="image/*">
-<div class="control"><label>✋ Touch Drag और Pinch Zoom Crop</label><p class="small">एक उँगली से फोटो खींचें। दो उँगलियों से Zoom करें।</p><canvas id="cropTouchPreview" width="420" height="540"></canvas></div>
-<div class="control"><label>📐 Photo Size</label><select id="photoType"><option value="passport">Passport 35×45 mm</option><option value="stamp">Stamp 25×30 mm</option></select>
-<label>🔍 Zoom</label><input type="range" id="zoom" min="100" max="300" value="100">
-<label>↔️ Horizontal Crop</label><input type="range" id="moveX" min="-100" max="100" value="0">
-<label>↕️ Vertical Crop</label><input type="range" id="moveY" min="-100" max="100" value="0"><button onclick="resetCrop()">Reset Crop</button></div>
-<div class="control"><h3>✨ Face Cleaner HD</h3><label>Face Smooth</label><input type="range" id="faceSmooth" min="0" max="5" value="2">
-<label>Brightness</label><input type="range" id="faceBright" min="80" max="130" value="105">
-<label>Clarity / Contrast</label><input type="range" id="faceSharp" min="80" max="150" value="110">
-<button onclick="resetFaceCleaner()">Reset Face Cleaner</button><p class="small">Natural Skin Tone रखें। अधिक Smooth करने पर फोटो कृत्रिम लग सकती है।</p></div>
-<div class="control"><label>🎨 Background Colour</label><select id="bgColor"><option value="original">Original Background</option><option value="#ffffff">White</option><option value="#add8ff">Light Blue</option><option value="#0000ff">Blue</option><option value="#ff0000">Red</option><option value="#00aa00">Green</option><option value="#ffff00">Yellow</option><option value="#f5d6b4">Light Cream</option><option value="#808080">Grey</option></select>
-<p class="small">Original Background चुनने पर फोटो का पुराना बैकग्राउंड बना रहेगा। वर्तमान Face Cleaner केवल brightness, contrast और हल्का smoothing करता है; यह अपने-आप background नहीं बदलता।</p></div>
-<div class="control"><label>📄 Paper Size</label><select id="paperSize"><option value="A4">A4 Sheet</option><option value="4x6">4 × 6 Inch</option></select>
-<label>Photo Quantity</label><select id="photoCount"><option value="4">4 Photos</option><option value="6">6 Photos</option><option value="8">8 Photos</option><option value="12">12 Photos</option><option value="16">16 Photos</option><option value="20">20 Photos</option><option value="24">24 Photos</option><option value="30">30 Photos</option></select></div>
-<button class="green" onclick="makePhoto()">फोटो शीट बनाएँ</button><button onclick="downloadPhoto()">JPG Download</button><button class="orange" onclick="printPhoto()">Print Sheet</button>
-<p id="photoMsg" class="msg"></p><canvas id="photoCanvas" width="2480" height="3508"></canvas>
+<h2>📸 NAMAN FACE CLEANER STUDIO</h2>
+<p class="small">Background नहीं हटेगा। केवल फोटो की गुणवत्ता बेहतर करें।</p>
+<label>अपनी फोटो चुनें</label>
+<input type="file" id="passportPhoto" accept="image/*">
+
+<div class="control">
+<label>✋ Touch Drag और Pinch Zoom Crop</label>
+<p class="small">एक उँगली से फोटो खींचें। दो उँगलियों से Zoom करें।</p>
+<canvas id="cropTouchPreview" width="420" height="540"></canvas>
 </div>
 
-<div class="card"><h3>📁 Customer File Upload</h3><input type="file" id="customerFile" accept="image/*,.pdf"><button class="green" onclick="uploadFile()">Upload</button><p id="fileMsg" class="msg"></p></div>
+<div class="control">
+<label>📐 Photo Size</label>
+<select id="photoType">
+<option value="passport">Passport 35×45 mm</option>
+<option value="stamp">Stamp 25×30 mm</option>
+</select>
+<label>🔍 Zoom</label>
+<input type="range" id="zoom" min="100" max="300" value="100">
+<label>↔️ Horizontal Crop</label>
+<input type="range" id="moveX" min="-100" max="100" value="0">
+<label>↕️ Vertical Crop</label>
+<input type="range" id="moveY" min="-100" max="100" value="0">
+<button onclick="resetCrop()">Reset Crop</button>
+</div>
+
+<div class="control">
+<h3>✨ Face Cleaner HD</h3>
+<label>Face Smooth</label>
+<input type="range" id="faceSmooth" min="0" max="5" value="2">
+<label>Brightness</label>
+<input type="range" id="faceBright" min="80" max="130" value="105">
+<label>Clarity / Contrast</label>
+<input type="range" id="faceSharp" min="80" max="150" value="110">
+<button onclick="resetFaceCleaner()">Reset Face Cleaner</button>
+<p class="small">Natural Skin Tone रखें।</p>
+</div>
+
+<div class="control">
+<label>🎨 Background Colour</label>
+<select id="bgColor">
+<option value="original">Original Background</option>
+<option value="#ffffff">White</option>
+<option value="#add8ff">Light Blue</option>
+<option value="#0000ff">Blue</option>
+<option value="#ff0000">Red</option>
+<option value="#00aa00">Green</option>
+<option value="#ffff00">Yellow</option>
+<option value="#f5d6b4">Light Cream</option>
+<option value="#808080">Grey</option>
+</select>
+<p class="small">यह चयन अभी बैकग्राउंड नहीं बदलता। Face Cleaner brightness, contrast और हल्का smoothing करता है।</p>
+</div>
+
+<div class="control">
+<label>📄 Paper Size</label>
+<select id="paperSize">
+<option value="A4">A4 Sheet</option>
+<option value="4x6">4 × 6 Inch</option>
+</select>
+<label>Photo Quantity</label>
+<select id="photoCount">
+<option value="4">4 Photos</option>
+<option value="6">6 Photos</option>
+<option value="8">8 Photos</option>
+<option value="12">12 Photos</option>
+<option value="16">16 Photos</option>
+<option value="20">20 Photos</option>
+<option value="24">24 Photos</option>
+<option value="30">30 Photos</option>
+</select>
+</div>
+
+<button class="green" onclick="makePhoto()">फोटो शीट बनाएँ</button>
+<button onclick="downloadPhoto()">JPG Download</button>
+<button class="orange" onclick="printPhoto()">Print Sheet</button>
+<p id="photoMsg" class="msg"></p>
+<canvas id="photoCanvas" width="2480" height="3508"></canvas>
+</div>
+
+<!-- FILE UPLOAD -->
+<div class="card">
+<h3>📁 Customer File Upload</h3>
+<input type="file" id="customerFile" accept="image/*,.pdf">
+<button class="green" onclick="uploadFile()">Upload</button>
+<p id="fileMsg" class="msg"></p>
+</div>
+
 </section>
 
+<!-- ADMIN DASHBOARD -->
 <section id="adminBox" class="hidden">
-<div class="card"><h2>⚙️ Admin Dashboard</h2><p id="adminWelcome"></p><button class="red" onclick="logout()">Logout</button></div>
-<div class="card"><h3>💳 Wallet Requests</h3><button onclick="loadAdminWalletRequests()">Refresh</button><div id="adminWalletRequests"></div><p id="adminWalletMsg" class="msg"></p></div>
-</section>
+<div class="card">
+<h2>⚙️ Admin Dashboard</h2>
+<p id="adminWelcome"></p>
+<button class="red" onclick="logout()">Logout</button>
 </div>
-<footer><b>NAMAN PRINT PORTAL</b><br>Online Printing &amp; Digital Services<br><a class="link" href="https://wa.me/919720054993" target="_blank" rel="noopener">WhatsApp Help: 9720054993</a></footer>
+<div class="card">
+<h3>💳 Wallet Requests</h3>
+<button onclick="loadAdminWalletRequests()">Refresh</button>
+<div id="adminWalletRequests"></div>
+<p id="adminWalletMsg" class="msg"></p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<b>NAMAN PRINT PORTAL</b><br>
+Online Printing &amp; Digital Services<br>
+<a class="link" href="https://wa.me/919720054993" target="_blank" rel="noopener">WhatsApp Help: 9720054993</a>
+</footer>
 
 <script>
 "use strict";
+
+/* SUPABASE CONFIG */
 const SUPABASE_URL="https://nkcqfrfbxjdklprtbmwb.supabase.co";
 const SUPABASE_KEY="sb_publishable_sNCyxl8c_knUdRd5Zg6UkQ_QFkKwPom";
 const ADMIN_EMAIL="omveersinghyadav162@gmail.com";
 const PHONEPE_UPI="omveeryadav1621@ybl";
 const STORAGE_BUCKET="Customer-files";
+
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const el=id=>document.getElementById(id);
 let currentUser=null,loadedImage=null,photoReady=false;
-function show(id){["authBox","customerBox","adminBox"].forEach(x=>el(x).classList.add("hidden"));el(id).classList.remove("hidden");window.scrollTo(0,0)}
+
+function show(id){
+ ["authBox","customerBox","adminBox"].forEach(x=>el(x).classList.add("hidden"));
+ el(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
 function authMessage(t){el("authMsg").textContent=t}
 function money(n){return "₹"+Number(n||0).toFixed(2)}
 
+/* CUSTOMER REGISTRATION */
 async function customerRegister(){
- const email=el("email").value.trim().toLowerCase(),password=el("password").value;
+ const email=el("email").value.trim().toLowerCase();
+ const password=el("password").value;
  if(!email||!email.includes("@"))return authMessage("सही Gmail डालें");
  if(password.length<6)return authMessage("Password कम से कम 6 अक्षर रखें");
  if(email===ADMIN_EMAIL)return authMessage("Admin Login करें");
+
  authMessage("Registration हो रहा है...");
- const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{emailRedirectTo:location.origin+location.pathname}
+ });
  if(error)return authMessage(error.message);
- if(data.session){currentUser=data.user;await dashboard()}else authMessage("Registration सफल! Gmail Confirmation Link खोलें।");
+ if(data.session){
+  currentUser=data.user;
+  await dashboard();
+ }else{
+  authMessage("Registration सफल! Gmail Confirmation Link खोलें।");
+ }
 }
+
+/* CUSTOMER LOGIN */
 async function customerLogin(){
- const email=el("email").value.trim().toLowerCase(),password=el("password").value;
+ const email=el("email").value.trim().toLowerCase();
+ const password=el("password").value;
  if(!email||!password)return authMessage("Gmail और Password डालें");
  if(email===ADMIN_EMAIL)return authMessage("Admin Login करें");
+
  authMessage("Login हो रहा है...");
  const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return authMessage(error.message);currentUser=data.user;await dashboard();
+ if(error)return authMessage(error.message);
+ currentUser=data.user;
+ await dashboard();
 }
+
+/* ADMIN LOGIN */
 async function adminLogin(){
- const email=el("adminEmail").value.trim().toLowerCase(),password=el("adminPassword").value;
+ const email=el("adminEmail").value.trim().toLowerCase();
+ const password=el("adminPassword").value;
  if(email!==ADMIN_EMAIL)return authMessage("Admin Gmail गलत है");
  if(!password)return authMessage("Password डालें");
+
  const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return authMessage(error.message);currentUser=data.user;await dashboard();
+ if(error)return authMessage(error.message);
+ currentUser=data.user;
+ await dashboard();
 }
+
+/* FORGOT PASSWORD */
 async function forgotPassword(){
- const email=el("email").value.trim().toLowerCase();if(!email)return authMessage("Gmail डालें");
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ const email=el("email").value.trim().toLowerCase();
+ if(!email)return authMessage("Gmail डालें");
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin+location.pathname
+ });
  authMessage(error?error.message:"Reset Link भेजा गया।");
 }
+
 async function updatePassword(){
- const a=el("newPassword").value,b=el("confirmPassword").value;
- if(a.length<6)return authMessage("कम से कम 6 अक्षर रखें");if(a!==b)return authMessage("Password एक जैसे नहीं हैं");
- const {error}=await db.auth.updateUser({password:a});if(error)return authMessage(error.message);
- await logout();authMessage("Password बदल गया");
+ const a=el("newPassword").value;
+ const b=el("confirmPassword").value;
+ if(a.length<6)return authMessage("कम से कम 6 अक्षर रखें");
+ if(a!==b)return authMessage("Password एक जैसे नहीं हैं");
+
+ const {error}=await db.auth.updateUser({password:a});
+ if(error)return authMessage(error.message);
+ await logout();
+ authMessage("Password बदल गया");
 }
-db.auth.onAuthStateChange(event=>{if(event==="PASSWORD_RECOVERY"){setTimeout(()=>{show("authBox");el("resetBox").classList.remove("hidden");authMessage("नया Password बनाएँ")},0)}});
+
+db.auth.onAuthStateChange(event=>{
+ if(event==="PASSWORD_RECOVERY"){
+  setTimeout(()=>{
+   show("authBox");
+   el("resetBox").classList.remove("hidden");
+   authMessage("नया Password बनाएँ");
+  },0);
+ }
+});
+
 async function dashboard(){
  if(!currentUser)return;
- if((currentUser.email||"").toLowerCase()===ADMIN_EMAIL){show("adminBox");el("adminWelcome").textContent=currentUser.email;await loadAdminWalletRequests()}
- else{show("customerBox");el("welcome").textContent=currentUser.email;await loadWallet()}
+ if((currentUser.email||"").toLowerCase()===ADMIN_EMAIL){
+  show("adminBox");
+  el("adminWelcome").textContent=currentUser.email;
+  await loadAdminWalletRequests();
+ }else{
+  show("customerBox");
+  el("welcome").textContent=currentUser.email;
+  await loadWallet();
+ }
 }
-async function logout(){await db.auth.signOut();currentUser=null;show("authBox");authMessage("Logout हो गया")}
-async function init(){const {data,error}=await db.auth.getSession();if(error)return authMessage(error.message);if(data.session){currentUser=data.session.user;await dashboard()}else show("authBox")}
 
-/* FARMER CARD: Opens the official government portal. Aadhaar/OTP are entered there only. */
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ show("authBox");
+ authMessage("Logout हो गया");
+}
+
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error)return authMessage(error.message);
+ if(data.session){
+  currentUser=data.session.user;
+  await dashboard();
+ }else{
+  show("authBox");
+ }
+}
+
+/* FARMER REGISTRY */
 function openFarmerCard(){
- const input=el("agriAadhaar"),msg=el("agriMsg");
+ const input=el("agriAadhaar");
+ const msg=el("agriMsg");
  const aadhaar=(input.value||"").replace(/\D/g,"");
- if(!/^\d{12}$/.test(aadhaar)){msg.textContent="कृपया 12 अंकों का सही आधार नंबर डालें।";return}
+
+ if(!/^\d{12}$/.test(aadhaar)){
+  msg.textContent="कृपया 12 अंकों का सही आधार नंबर डालें।";
+  return;
+ }
+
  input.value="";
- msg.textContent="अभी अधिकृत AgriStack/Jayprint API कनेक्ट नहीं है। कोई Wallet राशि नहीं काटी गई। आगे की प्रक्रिया सरकारी पोर्टल पर करें।";
- window.open("https://upfr.agristack.gov.in/farmer-registry-up/#/","_blank","noopener,noreferrer");
+ msg.textContent="सरकारी पोर्टल पर आगे की प्रक्रिया पूरी करें।";
+ window.open(
+  "https://upfr.agristack.gov.in/farmer-registry-up/#/",
+  "_blank","noopener,noreferrer"
+ );
 }
 
 /* WALLET */
-function openWallet(){el("walletSection").scrollIntoView({behavior:"smooth"});loadWallet()}
+function openWallet(){
+ el("walletSection").scrollIntoView({behavior:"smooth"});
+ loadWallet();
+}
+
 function payWallet(){
  const amount=Number(el("walletAmount").value);
- if(!Number.isFinite(amount)||amount<10||amount>50000)return el("walletMsg").textContent="₹10 से ₹50,000 डालें";
- const url="upi://pay?pa="+encodeURIComponent(PHONEPE_UPI)+"&pn="+encodeURIComponent("NAMAN PRINT PORTAL")+"&am="+amount.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("Wallet Add Money");location.href=url;
+ if(!Number.isFinite(amount)||amount<10||amount>50000){
+  return el("walletMsg").textContent="₹10 से ₹50,000 डालें";
+ }
+ const url="upi://pay?pa="+encodeURIComponent(PHONEPE_UPI)+
+ "&pn="+encodeURIComponent("NAMAN PRINT PORTAL")+
+ "&am="+amount.toFixed(2)+"&cu=INR"+
+ "&tn="+encodeURIComponent("Wallet Add Money");
+ location.href=url;
 }
+
 async function submitWalletRequest(){
- if(!currentUser)return;const amount=Number(el("walletAmount").value),utr=el("walletUTR").value.trim();
- if(!Number.isFinite(amount)||amount<10||amount>50000)return el("walletMsg").textContent="रकम सही डालें";
+ if(!currentUser)return;
+ const amount=Number(el("walletAmount").value);
+ const utr=el("walletUTR").value.trim();
+
+ if(!Number.isFinite(amount)||amount<10||amount>50000){
+  return el("walletMsg").textContent="रकम सही डालें";
+ }
  if(utr.length<6)return el("walletMsg").textContent="सही UTR डालें";
- const {error}=await db.from("wallet_requests").insert({user_id:currentUser.id,amount,utr,payment_method:"PhonePe"});
- if(error)return el("walletMsg").textContent=error.message;el("walletUTR").value="";el("walletMsg").textContent="Request भेज दी गई। Admin जाँच करेगा।";await loadWallet();
+
+ const {error}=await db.from("wallet_requests").insert({
+  user_id:currentUser.id,
+  amount,
+  utr,
+  payment_method:"PhonePe"
+ });
+
+ if(error)return el("walletMsg").textContent=error.message;
+ el("walletUTR").value="";
+ el("walletMsg").textContent="Request भेज दी गई। Admin जाँच करेगा।";
+ await loadWallet();
 }
+
 async function loadWallet(){
  if(!currentUser)return;
  try{
-  const {data:account,error:e1}=await db.from("wallet_accounts").select("balance").eq("user_id",currentUser.id).maybeSingle();if(e1)throw e1;
+  const {data:account,error:e1}=await db.from("wallet_accounts")
+   .select("balance")
+   .eq("user_id",currentUser.id)
+   .maybeSingle();
+
+  if(e1)throw e1;
   el("walletBalance").textContent=money(account?.balance||0);
-  const {data,error}=await db.from("wallet_requests").select("id,amount,utr,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(error)throw error;
-  const area=el("walletHistory");area.replaceChildren();(data||[]).forEach(r=>{const d=document.createElement("div");d.className="service";d.textContent=money(r.amount)+" | "+r.status+" | UTR: "+r.utr;area.appendChild(d)});
- }catch(e){el("walletMsg").textContent=e.message}
+
+  const {data,error}=await db.from("wallet_requests")
+   .select("id,amount,utr,status,created_at")
+   .eq("user_id",currentUser.id)
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+  const area=el("walletHistory");
+  area.replaceChildren();
+
+  (data||[]).forEach(r=>{
+   const d=document.createElement("div");
+   d.className="service";
+   d.textContent=money(r.amount)+" | "+r.status+" | UTR: "+r.utr;
+   area.appendChild(d);
+  });
+ }catch(e){
+  el("walletMsg").textContent=e.message;
+ }
 }
+
 async function loadAdminWalletRequests(){
- if(!currentUser||(currentUser.email||"").toLowerCase()!==ADMIN_EMAIL)return;
- const area=el("adminWalletRequests");area.textContent="Loading...";
+ if(!currentUser||
+  (currentUser.email||"").toLowerCase()!==ADMIN_EMAIL)return;
+
+ const area=el("adminWalletRequests");
+ area.textContent="Loading...";
+
  try{
-  const {data,error}=await db.from("wallet_requests").select("*").eq("status","pending").order("created_at");if(error)throw error;
-  area.replaceChildren();if(!data.length)area.textContent="कोई Pending Request नहीं";
-  data.forEach(r=>{const d=document.createElement("div");d.className="service";const h=document.createElement("h3");h.textContent=money(r.amount);const p=document.createElement("p");p.textContent="UTR: "+r.utr+" | Customer: "+r.user_id;const a=document.createElement("button");a.className="green";a.textContent="Approve";a.onclick=()=>reviewWallet(r.id,"approve");const b=document.createElement("button");b.className="red";b.textContent="Reject";b.onclick=()=>reviewWallet(r.id,"reject");d.append(h,p,a,b);area.appendChild(d)});
- }catch(e){area.textContent=e.message}
+  const {data,error}=await db.from("wallet_requests")
+   .select("*")
+   .eq("status","pending")
+   .order("created_at");
+
+  if(error)throw error;
+  area.replaceChildren();
+
+  if(!data.length){
+   area.textContent="कोई Pending Request नहीं";
+  }
+
+  data.forEach(r=>{
+   const d=document.createElement("div");
+   d.className="service";
+
+   const h=document.createElement("h3");
+   h.textContent=money(r.amount);
+
+   const p=document.createElement("p");
+   p.textContent="UTR: "+r.utr+" | Customer: "+r.user_id;
+
+   const a=document.createElement("button");
+   a.className="green";
+   a.textContent="Approve";
+   a.onclick=()=>reviewWallet(r.id,"approve");
+
+   const b=document.createElement("button");
+   b.className="red";
+   b.textContent="Reject";
+   b.onclick=()=>reviewWallet(r.id,"reject");
+
+   d.append(h,p,a,b);
+   area.appendChild(d);
+  });
+ }catch(e){
+  area.textContent=e.message;
+ }
 }
+
 async function reviewWallet(id,action){
  if(!confirm("PhonePe में भुगतान जाँच लिया है?"))return;
- const fn=action==="approve"?"approve_wallet_request":"reject_wallet_request";
- const {error}=await db.rpc(fn,{p_request_id:id});if(error)return el("adminWalletMsg").textContent=error.message;
- el("adminWalletMsg").textContent="Request "+action+" हो गई";await loadAdminWalletRequests();
+
+ const fn=action==="approve"
+  ?"approve_wallet_request"
+  :"reject_wallet_request";
+
+ const {error}=await db.rpc(fn,{p_request_id:id});
+ if(error)return el("adminWalletMsg").textContent=error.message;
+
+ el("adminWalletMsg").textContent="Request "+action+" हो गई";
+ await loadAdminWalletRequests();
 }
 
 /* DIGITAL SERVICES */
 const services=[
- ["Aadhaar UIDAI","https://uidai.gov.in/"],["Aadhaar PVC","https://myaadhaar.uidai.gov.in/"],
- ["NPCI Bank Status","https://base.npci.org.in/base/homepage"],["New PAN","https://tinpan.proteantech.in/"],
- ["Instant e-PAN","https://www.incometax.gov.in/"],["PAN Aadhaar Link","https://www.incometax.gov.in/"],
- ["Voter ID","https://voters.eci.gov.in/"],["Ayushman Card","https://beneficiary.nha.gov.in/"],
- ["Ration Card","https://nfsa.gov.in/"],["Driving Licence","https://parivahan.gov.in/"],
- ["Vehicle Services","https://parivahan.gov.in/"],["UP Family ID","https://familyid.up.gov.in/"],
- ["ABHA Card","https://abha.abdm.gov.in/"],["Birth Certificate","https://crsorgi.gov.in/"],
- ["DigiLocker","https://www.digilocker.gov.in/"],["Income Certificate","https://edistrict.up.gov.in/"],
- ["Caste Certificate","https://edistrict.up.gov.in/"],["Residence Certificate","https://edistrict.up.gov.in/"],
- ["UP Scholarship","https://scholarship.up.gov.in/"],["Electricity Bill","https://uppcl.org/"],
- ["Gas Services","https://www.mylpg.in/"],["Passport","https://www.passportindia.gov.in/"],
- ["GST","https://www.gst.gov.in/"],["Udyam Registration","https://udyamregistration.gov.in/"],
- ["e-Shram","https://eshram.gov.in/"],["EPFO","https://www.epfindia.gov.in/"]
+ ["Aadhaar UIDAI","https://uidai.gov.in/"],
+ ["Aadhaar PVC","https://myaadhaar.uidai.gov.in/"],
+ ["NPCI Bank Status","https://base.npci.org.in/base/homepage"],
+ ["New PAN","https://tinpan.proteantech.in/"],
+ ["Instant e-PAN","https://www.incometax.gov.in/"],
+ ["PAN Aadhaar Link","https://www.incometax.gov.in/"],
+ ["Voter ID","https://voters.eci.gov.in/"],
+ ["Ayushman Card","https://beneficiary.nha.gov.in/"],
+ ["Ration Card","https://nfsa.gov.in/"],
+ ["Driving Licence","https://parivahan.gov.in/"],
+ ["Vehicle Services","https://parivahan.gov.in/"],
+ ["UP Family ID","https://familyid.up.gov.in/"],
+ ["ABHA Card","https://abha.abdm.gov.in/"],
+ ["Birth Certificate","https://crsorgi.gov.in/"],
+ ["DigiLocker","https://www.digilocker.gov.in/"],
+ ["Income Certificate","https://edistrict.up.gov.in/"],
+ ["Caste Certificate","https://edistrict.up.gov.in/"],
+ ["Residence Certificate","https://edistrict.up.gov.in/"],
+ ["UP Scholarship","https://scholarship.up.gov.in/"],
+ ["Electricity Bill","https://uppcl.org/"],
+ ["Gas Services","https://www.mylpg.in/"],
+ ["Passport","https://www.passportindia.gov.in/"],
+ ["GST","https://www.gst.gov.in/"],
+ ["Udyam Registration","https://udyamregistration.gov.in/"],
+ ["e-Shram","https://eshram.gov.in/"],
+ ["EPFO","https://www.epfindia.gov.in/"]
 ];
-function renderServices(){
- const area=el("serviceArea");area.replaceChildren();services.forEach(s=>{const d=document.createElement("div");d.className="service";const h=document.createElement("h3");h.textContent=s[0];const a=document.createElement("a");a.className="link";a.href=s[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open Portal";d.append(h,a);area.appendChild(d)});
-}
-function serviceRequest(name){const msg="नमस्ते, मुझे "+name+" चाहिए।";window.open("https://wa.me/919720054993?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer")}
 
-/* FACE CLEANER PHOTO STUDIO */
-const cropPad=el("cropTouchPreview"),cropCtx=cropPad.getContext("2d");
-function getPhotoDimensions(){return el("photoType").value==="stamp"?{w:25,h:30}:{w:35,h:45}}
+function renderServices(){
+ const area=el("serviceArea");
+ area.replaceChildren();
+
+ services.forEach(s=>{
+  const d=document.createElement("div");
+  d.className="service";
+
+  const h=document.createElement("h3");
+  h.textContent=s[0];
+
+  const a=document.createElement("a");
+  a.className="link";
+  a.href=s[1];
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.textContent="Open Portal";
+
+  d.append(h,a);
+  area.appendChild(d);
+ });
+}
+
+function serviceRequest(name){
+ const msg="नमस्ते, मुझे "+name+" चाहिए।";
+ window.open(
+  "https://wa.me/919720054993?text="+encodeURIComponent(msg),
+  "_blank","noopener,noreferrer"
+ );
+}
+
+/* FARMER PVC CARD PRINT */
+function pvcTotal(){
+ let qty=Number(el("pvcQty").value);
+ if(!Number.isFinite(qty)||qty<1)qty=1;
+ qty=Math.min(100,Math.floor(qty));
+ el("pvcQty").value=qty;
+ el("pvcPrice").textContent="कुल शुल्क: ₹"+(qty*25).toFixed(2);
+}
+
+function pvcPreview(inputId,previewId){
+ const file=el(inputId).files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  el("pvcMsg").textContent="कृपया JPG या PNG फोटो चुनें।";
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  el("pvcMsg").textContent="10 MB से छोटी फोटो चुनें।";
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const img=el(previewId);
+
+ img.onload=()=>URL.revokeObjectURL(url);
+ img.onerror=()=>{
+  URL.revokeObjectURL(url);
+  el("pvcMsg").textContent="फोटो नहीं खुली। दूसरी फोटो चुनें।";
+ };
+
+ img.src=url;
+ el("pvcMsg").textContent="कार्ड फोटो तैयार है।";
+}
+
+function printPVC(side){
+ const inputId=side==="front"?"pvcFront":"pvcBack";
+ const file=el(inputId).files[0];
+
+ if(!file){
+  el("pvcMsg").textContent=
+   "पहले "+(side==="front"?"Front":"Back")+" फोटो चुनें।";
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  el("pvcMsg").textContent="कृपया JPG या PNG फोटो चुनें।";
+  return;
+ }
+
+ let qty=Math.floor(Number(el("pvcQty").value));
+ if(!Number.isFinite(qty)||qty<1)qty=1;
+ qty=Math.min(100,qty);
+
+ const url=URL.createObjectURL(file);
+ const win=window.open("","_blank");
+
+ if(!win){
+  URL.revokeObjectURL(url);
+  alert("Chrome में Popup Allow करें।");
+  return;
+ }
+
+ const safeURL=JSON.stringify(url);
+
+ win.document.write(`
+ <!DOCTYPE html>
+ <html>
+ <head>
+ <meta charset="UTF-8">
+ <title>Farmer PVC Card Print</title>
+ <style>
+ @page{size:85.6mm 54mm;margin:0}
+ *{box-sizing:border-box}
+ html,body{margin:0;padding:0}
+ .card{
+  width:85.6mm;
+  height:54mm;
+  overflow:hidden;
+  page-break-after:always;
+  break-after:page;
+ }
+ img{
+  width:85.6mm;
+  height:54mm;
+  object-fit:contain;
+  display:block;
+ }
+ </style>
+ </head>
+ <body>
+ <div id="cards"></div>
+ <script>
+ const area=document.getElementById("cards");
+ const imgURL=${safeURL};
+ const qty=${qty};
+ let loaded=0;
+
+ for(let i=0;i<qty;i++){
+  const box=document.createElement("div");
+  box.className="card";
+  const img=document.createElement("img");
+  img.src=imgURL;
+  img.onload=()=>{
+   loaded++;
+   if(loaded===qty){
+    setTimeout(()=>window.print(),500);
+   }
+  };
+  img.onerror=()=>alert("फोटो लोड नहीं हुई।");
+  box.appendChild(img);
+  area.appendChild(box);
+ }
+ <\/script>
+ </body>
+ </html>
+ `);
+
+ win.document.close();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+/* PHOTO STUDIO */
+const cropPad=el("cropTouchPreview");
+const cropCtx=cropPad.getContext("2d");
+
+function getPhotoDimensions(){
+ return el("photoType").value==="stamp"
+  ?{w:25,h:30}
+  :{w:35,h:45};
+}
+
 function getCrop(){
- const img=loadedImage,{w,h}=getPhotoDimensions(),aspect=w/h,zoom=+el("zoom").value/100, mx=+el("moveX").value/100,my=+el("moveY").value/100,sourceAspect=img.width/img.height;
- let baseW,baseH;if(sourceAspect>aspect){baseH=img.height;baseW=baseH*aspect}else{baseW=img.width;baseH=baseW/aspect}
- const sw=baseW/zoom,sh=baseH/zoom,maxX=Math.max(0,img.width-sw),maxY=Math.max(0,img.height-sh);
- return{sx:Math.max(0,Math.min(maxX,maxX/2+mx*maxX/2)),sy:Math.max(0,Math.min(maxY,maxY/2+my*maxY/2)),sw,sh};
+ const img=loadedImage;
+ const {w,h}=getPhotoDimensions();
+ const aspect=w/h;
+ const zoom=+el("zoom").value/100;
+ const mx=+el("moveX").value/100;
+ const my=+el("moveY").value/100;
+ const sourceAspect=img.width/img.height;
+
+ let baseW,baseH;
+ if(sourceAspect>aspect){
+  baseH=img.height;
+  baseW=baseH*aspect;
+ }else{
+  baseW=img.width;
+  baseH=baseW/aspect;
+ }
+
+ const sw=baseW/zoom;
+ const sh=baseH/zoom;
+ const maxX=Math.max(0,img.width-sw);
+ const maxY=Math.max(0,img.height-sh);
+
+ return{
+  sx:Math.max(0,Math.min(maxX,maxX/2+mx*maxX/2)),
+  sy:Math.max(0,Math.min(maxY,maxY/2+my*maxY/2)),
+  sw,sh
+ };
 }
+
 function drawPassport(ctx,x,y,w,h){
- if(!loadedImage)return;const crop=getCrop(),out=document.createElement("canvas");out.width=w;out.height=h;const o=out.getContext("2d");
- o.filter=`brightness(${el("faceBright").value}%) contrast(${el("faceSharp").value}%)`;o.drawImage(loadedImage,crop.sx,crop.sy,crop.sw,crop.sh,0,0,w,h);o.filter="none";
- const smooth=+el("faceSmooth").value;if(smooth>0){const temp=document.createElement("canvas");temp.width=w;temp.height=h;const t=temp.getContext("2d");t.filter=`blur(${smooth*.22}px)`;t.drawImage(out,0,0);o.globalAlpha=.12;o.drawImage(temp,0,0);o.globalAlpha=1}
- ctx.drawImage(out,x,y);ctx.strokeStyle="#ccc";ctx.lineWidth=Math.max(1,w/200);ctx.strokeRect(x,y,w,h);
+ if(!loadedImage)return;
+
+ const crop=getCrop();
+ const out=document.createElement("canvas");
+ out.width=w;
+ out.height=h;
+ const o=out.getContext("2d");
+
+ o.filter=`brightness(${el("faceBright").value}%) contrast(${el("faceSharp").value}%)`;
+ o.drawImage(
+  loadedImage,
+  crop.sx,crop.sy,crop.sw,crop.sh,
+  0,0,w,h
+ );
+ o.filter="none";
+
+ const smooth=+el("faceSmooth").value;
+ if(smooth>0){
+  const temp=document.createElement("canvas");
+  temp.width=w;
+  temp.height=h;
+  const t=temp.getContext("2d");
+  t.filter=`blur(${smooth*.22}px)`;
+  t.drawImage(out,0,0);
+  o.globalAlpha=.12;
+  o.drawImage(temp,0,0);
+  o.globalAlpha=1;
+ }
+
+ ctx.drawImage(out,x,y);
+ ctx.strokeStyle="#ccc";
+ ctx.lineWidth=Math.max(1,w/200);
+ ctx.strokeRect(x,y,w,h);
 }
+
 function drawCropPreview(){
- cropCtx.clearRect(0,0,cropPad.width,cropPad.height);if(!loadedImage){cropCtx.fillStyle="#eee";cropCtx.fillRect(0,0,420,540);cropCtx.fillStyle="#64748b";cropCtx.textAlign="center";cropCtx.font="18px Arial";cropCtx.fillText("अपनी फोटो चुनें",210,270);return}drawPassport(cropCtx,0,0,420,540);
+ cropCtx.clearRect(0,0,cropPad.width,cropPad.height);
+
+ if(!loadedImage){
+  cropCtx.fillStyle="#eee";
+  cropCtx.fillRect(0,0,420,540);
+  cropCtx.fillStyle="#64748b";
+  cropCtx.textAlign="center";
+  cropCtx.font="18px Arial";
+  cropCtx.fillText("अपनी फोटो चुनें",210,270);
+  return;
+ }
+
+ drawPassport(cropCtx,0,0,420,540);
 }
-function resetCrop(){el("zoom").value=100;el("moveX").value=0;el("moveY").value=0;photoReady=false;drawCropPreview()}
-function resetFaceCleaner(){el("faceSmooth").value=2;el("faceBright").value=105;el("faceSharp").value=110;photoReady=false;drawCropPreview()}
+
+function resetCrop(){
+ el("zoom").value=100;
+ el("moveX").value=0;
+ el("moveY").value=0;
+ photoReady=false;
+ drawCropPreview();
+}
+
+function resetFaceCleaner(){
+ el("faceSmooth").value=2;
+ el("faceBright").value=105;
+ el("faceSharp").value=110;
+ photoReady=false;
+ drawCropPreview();
+}
+
 el("passportPhoto").addEventListener("change",function(){
- const file=this.files[0];if(!file)return;if(!file.type.startsWith("image/"))return el("photoMsg").textContent="Image चुनें";if(file.size>20*1024*1024)return el("photoMsg").textContent="20 MB से छोटी फोटो चुनें";
- const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{loadedImage=img;photoReady=false;resetCrop();drawCropPreview();el("photoMsg").textContent="फोटो तैयार है। Face Cleaner इस्तेमाल करें।";URL.revokeObjectURL(url)};img.onerror=()=>{el("photoMsg").textContent="फोटो नहीं खुली";URL.revokeObjectURL(url)};img.src=url;
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  return el("photoMsg").textContent="Image चुनें";
+ }
+
+ if(file.size>20*1024*1024){
+  return el("photoMsg").textContent="20 MB से छोटी फोटो चुनें";
+ }
+
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+
+ img.onload=()=>{
+  loadedImage=img;
+  photoReady=false;
+  resetCrop();
+  drawCropPreview();
+  el("photoMsg").textContent="फोटो तैयार है। Face Cleaner इस्तेमाल करें।";
+  URL.revokeObjectURL(url);
+ };
+
+ img.onerror=()=>{
+  el("photoMsg").textContent="फोटो नहीं खुली";
+  URL.revokeObjectURL(url);
+ };
+
+ img.src=url;
 });
+
 /* TOUCH DRAG + PINCH ZOOM */
 let pointers=new Map(),drag=null,pinchDist=0,pinchZoom=100;
-function point(e){const r=cropPad.getBoundingClientRect();return{x:(e.clientX-r.left)*cropPad.width/r.width,y:(e.clientY-r.top)*cropPad.height/r.height}}
-function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-cropPad.addEventListener("pointerdown",e=>{if(!loadedImage)return;e.preventDefault();cropPad.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));if(pointers.size===1){const p=point(e);drag={x:p.x,y:p.y,mx:+el("moveX").value,my:+el("moveY").value}}if(pointers.size===2){const a=[...pointers.values()];pinchDist=distance(a[0],a[1]);pinchZoom=+el("zoom").value}});
-cropPad.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;e.preventDefault();pointers.set(e.pointerId,point(e));if(pointers.size===1&&drag){const p=pointers.get(e.pointerId);el("moveX").value=Math.max(-100,Math.min(100,drag.mx-(p.x-drag.x)/420*200));el("moveY").value=Math.max(-100,Math.min(100,drag.my-(p.y-drag.y)/540*200));photoReady=false;drawCropPreview()}if(pointers.size===2&&pinchDist>0){const a=[...pointers.values()];el("zoom").value=Math.max(100,Math.min(300,pinchZoom*distance(a[0],a[1])/pinchDist));photoReady=false;drawCropPreview()}});
-function endPointer(e){pointers.delete(e.pointerId);if(pointers.size===1){const p=[...pointers.values()][0];drag={x:p.x,y:p.y,mx:+el("moveX").value,my:+el("moveY").value}}else drag=null;if(pointers.size<2)pinchDist=0}
-cropPad.addEventListener("pointerup",endPointer);cropPad.addEventListener("pointercancel",endPointer);
-["zoom","moveX","moveY","faceSmooth","faceBright","faceSharp","bgColor"].forEach(id=>el(id).addEventListener("input",()=>{photoReady=false;drawCropPreview()}));
-["photoType","paperSize","photoCount"].forEach(id=>el(id).addEventListener("change",()=>{photoReady=false;drawCropPreview()}));
+
+function point(e){
+ const r=cropPad.getBoundingClientRect();
+ return{
+  x:(e.clientX-r.left)*cropPad.width/r.width,
+  y:(e.clientY-r.top)*cropPad.height/r.height
+ };
+}
+
+function distance(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
+cropPad.addEventListener("pointerdown",e=>{
+ if(!loadedImage)return;
+ e.preventDefault();
+ cropPad.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,point(e));
+
+ if(pointers.size===1){
+  const p=point(e);
+  drag={
+   x:p.x,y:p.y,
+   mx:+el("moveX").value,
+   my:+el("moveY").value
+  };
+ }
+
+ if(pointers.size===2){
+  const a=[...pointers.values()];
+  pinchDist=distance(a[0],a[1]);
+  pinchZoom=+el("zoom").value;
+ }
+});
+
+cropPad.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId))return;
+ e.preventDefault();
+ pointers.set(e.pointerId,point(e));
+
+ if(pointers.size===1&&drag){
+  const p=pointers.get(e.pointerId);
+  el("moveX").value=Math.max(
+   -100,Math.min(100,drag.mx-(p.x-drag.x)/420*200)
+  );
+  el("moveY").value=Math.max(
+   -100,Math.min(100,drag.my-(p.y-drag.y)/540*200)
+  );
+  photoReady=false;
+  drawCropPreview();
+ }
+
+ if(pointers.size===2&&pinchDist>0){
+  const a=[...pointers.values()];
+  el("zoom").value=Math.max(
+   100,Math.min(300,pinchZoom*distance(a[0],a[1])/pinchDist)
+  );
+  photoReady=false;
+  drawCropPreview();
+ }
+});
+
+function endPointer(e){
+ pointers.delete(e.pointerId);
+
+ if(pointers.size===1){
+  const p=[...pointers.values()][0];
+  drag={
+   x:p.x,y:p.y,
+   mx:+el("moveX").value,
+   my:+el("moveY").value
+  };
+ }else{
+  drag=null;
+ }
+
+ if(pointers.size<2)pinchDist=0;
+}
+
+cropPad.addEventListener("pointerup",endPointer);
+cropPad.addEventListener("pointercancel",endPointer);
+
+[
+ "zoom","moveX","moveY","faceSmooth",
+ "faceBright","faceSharp","bgColor"
+].forEach(id=>{
+ el(id).addEventListener("input",()=>{
+  photoReady=false;
+  drawCropPreview();
+ });
+});
+
+["photoType","paperSize","photoCount"].forEach(id=>{
+ el(id).addEventListener("change",()=>{
+  photoReady=false;
+  drawCropPreview();
+ });
+});
+
 /* PHOTO SHEET */
 function makePhoto(){
- if(!loadedImage)return el("photoMsg").textContent="पहले फोटो चुनें";const paper=el("paperSize").value,count=+el("photoCount").value,size=getPhotoDimensions(),canvas=el("photoCanvas"),ctx=canvas.getContext("2d");
- const W=paper==="A4"?2480:1200,H=paper==="A4"?3508:1800;canvas.width=W;canvas.height=H;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
- const targetW=size.w/25.4*300,targetH=size.h/25.4*300,margin=paper==="A4"?55:25,gap=paper==="A4"?24:12,cols=paper==="A4"?5:2,rows=Math.ceil(count/cols),cellW=(W-2*margin-(cols-1)*gap)/cols,cellH=(H-2*margin-(rows-1)*gap)/rows,scale=Math.min(cellW/targetW,cellH/targetH,1),pw=Math.floor(targetW*scale),ph=Math.floor(targetH*scale),startX=(W-(cols*pw+(cols-1)*gap))/2,startY=(H-(rows*ph+(rows-1)*gap))/2;
- for(let i=0;i<count;i++){const row=Math.floor(i/cols),col=i%cols;drawPassport(ctx,startX+col*(pw+gap),startY+row*(ph+gap),pw,ph)}photoReady=true;el("photoMsg").textContent="Photo Sheet तैयार है!";
+ if(!loadedImage){
+  return el("photoMsg").textContent="पहले फोटो चुनें";
+ }
+
+ const paper=el("paperSize").value;
+ const count=+el("photoCount").value;
+ const size=getPhotoDimensions();
+ const canvas=el("photoCanvas");
+ const ctx=canvas.getContext("2d");
+
+ const W=paper==="A4"?2480:1200;
+ const H=paper==="A4"?3508:1800;
+
+ canvas.width=W;
+ canvas.height=H;
+ ctx.fillStyle="#fff";
+ ctx.fillRect(0,0,W,H);
+
+ const targetW=size.w/25.4*300;
+ const targetH=size.h/25.4*300;
+ const margin=paper==="A4"?55:25;
+ const gap=paper==="A4"?24:12;
+ const cols=paper==="A4"?5:2;
+ const rows=Math.ceil(count/cols);
+
+ const cellW=(W-2*margin-(cols-1)*gap)/cols;
+ const cellH=(H-2*margin-(rows-1)*gap)/rows;
+ const scale=Math.min(cellW/targetW,cellH/targetH,1);
+ const pw=Math.floor(targetW*scale);
+ const ph=Math.floor(targetH*scale);
+ const startX=(W-(cols*pw+(cols-1)*gap))/2;
+ const startY=(H-(rows*ph+(rows-1)*gap))/2;
+
+ for(let i=0;i<count;i++){
+  const row=Math.floor(i/cols);
+  const col=i%cols;
+  drawPassport(
+   ctx,
+   startX+col*(pw+gap),
+   startY+row*(ph+gap),
+   pw,ph
+  );
+ }
+
+ photoReady=true;
+ el("photoMsg").textContent="Photo Sheet तैयार है!";
 }
-function downloadPhoto(){if(!photoReady)return el("photoMsg").textContent="पहले Sheet बनाएँ";el("photoCanvas").toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="NAMAN-Photo-Sheet.jpg";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)},"image/jpeg",.97)}
-function printPhoto(){if(!photoReady)return alert("पहले Photo Sheet बनाएँ");const paper=el("paperSize").value,data=el("photoCanvas").toDataURL("image/png"),win=window.open("","_blank");if(!win)return alert("Chrome में Popup Allow करें");win.document.write(`<html><head><title>Photo Print</title><style>@page{size:${paper==="A4"?"A4":"4in 6in"};margin:0}html,body{margin:0;width:100%;height:100%}img{width:100%;height:100%;object-fit:fill}</style></head><body><img src="${data}" onload="setTimeout(()=>window.print(),500)"></body></html>`);win.document.close()}
+
+function downloadPhoto(){
+ if(!photoReady){
+  return el("photoMsg").textContent="पहले Sheet बनाएँ";
+ }
+
+ el("photoCanvas").toBlob(blob=>{
+  if(!blob)return;
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="NAMAN-Photo-Sheet.jpg";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ },"image/jpeg",.97);
+}
+
+function printPhoto(){
+ if(!photoReady)return alert("पहले Photo Sheet बनाएँ");
+
+ const paper=el("paperSize").value;
+ const data=el("photoCanvas").toDataURL("image/png");
+ const win=window.open("","_blank");
+
+ if(!win)return alert("Chrome में Popup Allow करें");
+
+ win.document.write(`
+ <html>
+ <head>
+ <title>Photo Print</title>
+ <style>
+ @page{size:${paper==="A4"?"A4":"4in 6in"};margin:0}
+ html,body{margin:0;width:100%;height:100%}
+ img{width:100%;height:100%;object-fit:fill}
+ </style>
+ </head>
+ <body>
+ <img src="${data}" onload="setTimeout(()=>window.print(),500)">
+ </body>
+ </html>
+ `);
+
+ win.document.close();
+}
+
 /* DOCUMENT PRINT */
 function printDocument(input){
- const file=input.files[0];if(!file)return;const url=URL.createObjectURL(file);
- if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){window.open(url,"_blank");el("fileMsg").textContent="PDF खोल दी गई। Print करें।";return}
- if(file.type.startsWith("image/")){const win=window.open("","_blank");if(!win)return alert("Popup Allow करें");win.document.write(`<html><body style="margin:0"><img src="${url}" style="width:100%" onload="setTimeout(()=>window.print(),500)"></body></html>`);win.document.close()}
+ const file=input.files[0];
+ if(!file)return;
+
+ const url=URL.createObjectURL(file);
+
+ if(file.type==="application/pdf"||
+  file.name.toLowerCase().endsWith(".pdf")){
+  window.open(url,"_blank");
+  el("fileMsg").textContent="PDF खोल दी गई। Print करें।";
+  return;
+ }
+
+ if(file.type.startsWith("image/")){
+  const win=window.open("","_blank");
+  if(!win)return alert("Popup Allow करें");
+
+  win.document.write(`
+   <html><body style="margin:0">
+   <img src="${url}" style="width:100%"
+   onload="setTimeout(()=>window.print(),500)">
+   </body></html>
+  `);
+  win.document.close();
+ }
 }
-/* UPLOAD */
+
+/* CUSTOMER FILE UPLOAD */
 async function uploadFile(){
- if(!currentUser)return el("fileMsg").textContent="पहले Login करें";const file=el("customerFile").files[0];if(!file)return el("fileMsg").textContent="फाइल चुनें";if(file.size>10*1024*1024)return el("fileMsg").textContent="10 MB से छोटी फाइल रखें";
- const name=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=currentUser.id+"/"+Date.now()+"_"+name;el("fileMsg").textContent="Upload हो रहा है...";
- const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file);if(error)return el("fileMsg").textContent=error.message;
- const {data,error:e}=await db.storage.from(STORAGE_BUCKET).createSignedUrl(path,3600);if(e)return el("fileMsg").textContent=e.message;
- el("fileMsg").textContent="Upload सफल: ";const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener";a.textContent="फाइल खोलें";el("fileMsg").appendChild(a);
+ if(!currentUser){
+  return el("fileMsg").textContent="पहले Login करें";
+ }
+
+ const file=el("customerFile").files[0];
+ if(!file)return el("fileMsg").textContent="फाइल चुनें";
+ if(file.size>10*1024*1024){
+  return el("fileMsg").textContent="10 MB से छोटी फाइल रखें";
+ }
+
+ const name=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=currentUser.id+"/"+Date.now()+"_"+name;
+
+ el("fileMsg").textContent="Upload हो रहा है...";
+
+ const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file);
+ if(error)return el("fileMsg").textContent=error.message;
+
+ const {data,error:e}=await db.storage.from(STORAGE_BUCKET)
+  .createSignedUrl(path,3600);
+
+ if(e)return el("fileMsg").textContent=e.message;
+
+ el("fileMsg").textContent="Upload सफल: ";
+ const a=document.createElement("a");
+ a.href=data.signedUrl;
+ a.target="_blank";
+ a.rel="noopener";
+ a.textContent="फाइल खोलें";
+ el("fileMsg").appendChild(a);
 }
-function openPhoto(){el("photoSection").scrollIntoView({behavior:"smooth"})}
-renderServices();drawCropPreview();init();
+
+function openPhoto(){
+ el("photoSection").scrollIntoView({behavior:"smooth"});
+}
+
+/* START */
+renderServices();
+drawCropPreview();
+init();
 </script>
 </body>
 </html>
