@@ -3,30 +3,32 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAMAN PRINT PORTAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;color:#172538;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#092b67,#0879c8);color:white;padding:23px 15px;text-align:center}
+body{margin:0;background:#eef3fa;color:#172538;font-family:Arial,sans-serif}
+header{background:linear-gradient(125deg,#082c65,#087dce);color:white;padding:23px 12px;text-align:center}
 header h1{margin:0;font-size:25px}
 header p{margin:7px 0}
-.container{max-width:1050px;margin:auto;padding:15px}
-.card{background:white;border-radius:13px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #0000000b}
-h2{color:#0755a2;font-size:20px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:8px;margin:7px 0;font-size:15px}
-button,.btn{display:inline-block;background:#0876c9;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;text-decoration:none;font-size:14px;margin:5px 2px}
-.green{background:#16864b}
-.red{background:#c33}
-.gray{background:#536579}
+.container{max-width:1100px;margin:auto;padding:12px}
+.card{background:white;border-radius:13px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #0001}
+h2{font-size:19px;color:#0755a2;margin-top:4px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px}
+button,.btn{border:0;background:#0877c9;color:white;padding:11px 14px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 2px;font-size:14px}
+.green{background:#13864c}.red{background:#c43c3c}.gray{background:#586b80}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.service{background:#f4f8ff;border:1px solid #dbe7f7;padding:13px;border-radius:10px}
-.service b{display:block;margin-bottom:8px}
-small{color:#65758a}
+.service{border:1px solid #d9e5f4;background:#f6f9ff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.service b{font-size:14px}
+.service small{color:#60738b}
+.price{color:#07824b;font-weight:bold}
+.muted{color:#66778a;font-size:12px}
 .hidden{display:none!important}
-.price{color:#087c45;font-weight:bold}
-footer{text-align:center;color:#65758a;padding:25px}
+.status{padding:5px 8px;border-radius:6px;background:#e6f1ff;font-size:12px}
+hr{border:0;border-top:1px solid #e4eaf1;margin:15px 0}
+footer{text-align:center;padding:25px;color:#66778a}
+a{word-break:break-word}
 </style>
 </head>
 <body>
@@ -37,25 +39,26 @@ footer{text-align:center;color:#65758a;padding:25px}
 <p>सभी डिजिटल सेवाएँ एक ही जगह</p>
 </header>
 
-<div class="container">
+<main class="container">
 
 <!-- LOGIN -->
 <section id="loginBox" class="card">
-<h2>Customer Login – Gmail OTP</h2>
+<h2>👤 Customer Login</h2>
+<p class="muted">Gmail पर OTP प्राप्त करें</p>
 <input id="email" type="email" placeholder="अपना Gmail लिखें">
 <button onclick="sendOTP()">OTP भेजें</button>
-<input id="otp" placeholder="Gmail पर आया OTP">
+<input id="otp" inputmode="numeric" placeholder="6 अंकों का OTP">
 <button class="green" onclick="verifyOTP()">Login करें</button>
-
+<p id="loginMsg"></p>
 <hr>
-<h2>Admin Login</h2>
+<h2>🔐 Admin Login</h2>
 <input id="adminEmail" type="email" placeholder="Admin Gmail">
 <input id="adminPassword" type="password" placeholder="Admin Password">
 <button onclick="adminLogin()">Admin Login</button>
-<p id="loginMsg"></p>
+<p class="muted">Admin Password वही होगा जो Supabase Auth में सेट है।</p>
 </section>
 
-<!-- CUSTOMER -->
+<!-- CUSTOMER DASHBOARD -->
 <section id="customerBox" class="hidden">
 <div class="card">
 <h2>नमस्ते! आपका Dashboard</h2>
@@ -64,30 +67,33 @@ footer{text-align:center;color:#65758a;padding:25px}
 </div>
 
 <div class="card">
-<h2>🌾 किसान कार्ड Direct Download</h2>
-<p>सरकारी Farmer Registry वेबसाइट पर जाकर अपना किसान कार्ड डाउनलोड करें।</p>
-<a class="btn green" href="https://upfr.agristack.gov.in/" target="_blank" rel="noopener">
-किसान कार्ड डाउनलोड करें
-</a>
-<p><small>डाउनलोड की सुविधा सरकारी वेबसाइट पर उपलब्धता और पात्रता के अनुसार होगी।</small></p>
+<h2>🌾 किसान कार्ड डाउनलोड</h2>
+<p>उत्तर प्रदेश Farmer Registry की सरकारी वेबसाइट खोलें।</p>
+<a class="btn green" href="https://upfr.agristack.gov.in/farmer-registry-up/#/" target="_blank" rel="noopener">किसान कार्ड सरकारी वेबसाइट खोलें ↗</a>
+<hr>
+<h2>किसान ID PVC प्रिंट</h2>
+<p>पोर्टल चार्ज: <b class="price">₹25</b></p>
+<button onclick="quickOrder('Farmer ID PVC Card')">PVC कार्ड ऑर्डर करें</button>
 </div>
 
 <div class="card">
 <h2>📲 Digital Seva Services</h2>
+<p class="muted">सरकारी वेबसाइट वाली सेवाएँ सीधे खुलेंगी। अन्य सेवाओं के लिए ऑर्डर करें।</p>
 <div class="grid" id="serviceGrid"></div>
 </div>
 
-<div class="card">
-<h2>📝 नया ऑर्डर</h2>
-<p>अपनी सेवा चुनें। पोर्टल चार्ज अपने आप दिखाई देगा।</p>
+<div class="card" id="orderSection">
+<h2>📝 सेवा ऑर्डर करें</h2>
 <input id="customerName" placeholder="ग्राहक का नाम">
-<input id="mobile" placeholder="मोबाइल नंबर" maxlength="10">
+<input id="mobile" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर">
 <select id="serviceSelect" onchange="showPrice()">
 <option value="">सेवा चुनें</option>
 </select>
-<p>पोर्टल सेवा चार्ज: <span class="price" id="servicePrice">₹0</span></p>
-<input id="govFee" type="number" placeholder="सरकारी फीस (यदि लागू हो)">
-<textarea id="details" placeholder="आवश्यक जानकारी"></textarea>
+<p>पोर्टल सेवा चार्ज: <b class="price" id="servicePrice">₹0</b></p>
+<p class="muted">सरकारी फीस अलग हो सकती है। सरकारी फीस केवल वास्तविक लागू राशि के अनुसार जमा करें।</p>
+<input id="govFee" type="number" min="0" placeholder="सरकारी फीस (यदि लागू हो)">
+<input id="qty" type="number" min="1" value="1" placeholder="Quantity">
+<textarea id="details" placeholder="आवश्यक जानकारी / ऑर्डर विवरण"></textarea>
 <button class="green" onclick="placeOrder()">ऑर्डर जमा करें</button>
 <p id="orderMsg"></p>
 </div>
@@ -108,10 +114,11 @@ footer{text-align:center;color:#65758a;padding:25px}
 <option value="#add8e6">Light Blue</option>
 <option value="#f5deb3">Cream</option>
 <option value="#d3d3d3">Light Grey</option>
+<option value="#f8d7da">Light Pink</option>
 </select>
-<button onclick="makePhoto()">Photo तैयार करें</button>
-<canvas id="photoCanvas" width="1200" height="1800" style="width:100%;max-width:300px"></canvas>
-<button onclick="downloadPhoto()">Photo Download</button>
+<button onclick="makePhoto()">फोटो तैयार करें</button>
+<canvas id="photoCanvas" width="600" height="900" style="width:100%;max-width:220px;display:block"></canvas>
+<button onclick="downloadPhoto()">फोटो डाउनलोड करें</button>
 </div>
 
 <div class="card">
@@ -122,29 +129,29 @@ footer{text-align:center;color:#65758a;padding:25px}
 
 <div class="card">
 <h2>💳 Wallet & Recharge</h2>
-<p>Wallet सुविधा: वास्तविक भुगतान गेटवे कनेक्ट होने पर चालू होगी।</p>
-<p>Mobile Recharge: अधिकृत Recharge API कनेक्शन आवश्यक है।</p>
+<p>Wallet और Mobile Recharge की वास्तविक सुविधा के लिए Payment Gateway और अधिकृत Recharge API आवश्यक है।</p>
+<p class="muted">फिलहाल यहाँ कोई वास्तविक भुगतान या रिचार्ज नहीं होगा।</p>
 </div>
 
 <div class="card">
-<h2>☎️ सहायता</h2>
+<h2>☎️ Customer Help</h2>
 <a class="btn green" href="https://wa.me/919720054993" target="_blank">WhatsApp Help</a>
 </div>
 </section>
 
-<!-- ADMIN -->
+<!-- ADMIN DASHBOARD -->
 <section id="adminBox" class="hidden">
 <div class="card">
 <h2>🔐 Admin Dashboard</h2>
-<p>Welcome to NAMAN PRINT PORTAL</p>
+<p>Welcome Admin</p>
 <button class="red" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
 <h2>💰 Service Charges Manage</h2>
-<p>हर सेवा का अलग पोर्टल चार्ज सेट करें। सरकारी फीस इससे अलग रहेगी।</p>
+<p class="muted">हर सेवा का पोर्टल चार्ज अलग-अलग बदलें।</p>
 <select id="priceService"></select>
-<input id="newPrice" type="number" placeholder="नया चार्ज ₹">
+<input id="newPrice" type="number" min="0" placeholder="नया पोर्टल चार्ज ₹">
 <button class="green" onclick="savePrice()">चार्ज सेव करें</button>
 <p id="priceMsg"></p>
 </div>
@@ -156,141 +163,127 @@ footer{text-align:center;color:#65758a;padding:25px}
 </div>
 </section>
 
-</div>
-
-<footer>
-NAMAN PRINT PORTAL © 2026
-</footer>
+</main>
+<footer>NAMAN PRINT PORTAL © 2026</footer>
 
 <script>
-// SUPABASE CONFIGURATION
-const SUPABASE_URL = "https://nkcqfrfbxjdklprtbmwb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_sNCyxl8c_knUdRd5Zg6UkQ_QFkKwPom";
-const ADMIN_EMAIL = "omveersinghyadav162@gmail.com";
+// EXISTING SUPABASE PROJECT
+const SUPABASE_URL="https://nkcqfrfbxjdklprtbmwb.supabase.co";
+const SUPABASE_KEY="sb_publishable_sNCyxl8c_knUdRd5Zg6UkQ_QFkKwPom";
+const ADMIN_EMAIL="omveersinghyadav162@gmail.com";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let photoImage=null;
+let charges={};
 
-let currentUser = null;
-let photoImage = null;
-
-const services = [
-["Farmer ID / किसान कार्ड","सरकारी वेबसाइट पर डाउनलोड"],
-["PAN Card Services","PAN"],
-["Find PAN Card","PAN"],
-["PAN to Aadhaar","PAN"],
-["Aadhaar to PAN","Aadhaar"],
-["Aadhaar PVC Convert","Aadhaar"],
-["Mobile & Aadhaar & Email Details","Aadhaar"],
-["Finger PAN Services","PAN"],
-["Voter ID Services","Voter"],
-["Ayushman Card PDF","Health"],
-["Ration Card Services","Ration"],
-["Driving Licence","Vehicle"],
-["Vehicle Services","Vehicle"],
-["GST Services","Business"],
-["Udyam Registration","Business"],
-["E-Shram Card","Labour"],
-["Birth Certificate","Certificate"],
-["Income Certificate","Certificate"],
-["Caste Certificate","Certificate"],
-["Residence Certificate","Certificate"],
-["Scholarship Form","Education"],
-["Admit Card","Education"],
-["DigiLocker","Document"],
-["Passport Services","Document"],
-["Family ID Services","Other"],
-["ABHA Card","Health"],
-["Online Form","Other"],
-["Document / PDF Print","Print"],
-["Passport Size Photo","Photo"],
-["Mobile Recharge","Recharge"]
+const services=[
+{name:"Find PAN by Aadhaar",category:"PAN",charge:20,url:"https://fingerpan.com/",type:"external",note:"Finger PAN Distributor सेवा"},
+{name:"Finger PAN Services",category:"PAN",charge:0,url:"https://fingerpan.com/",type:"external"},
+{name:"NSDL E-KYC PAN",category:"PAN",charge:0,url:"https://fingerpan.com/",type:"external"},
+{name:"NSDL PAN Correction",category:"PAN",charge:0,url:"https://fingerpan.com/",type:"external"},
+{name:"NSDL PAN Status",category:"PAN",charge:0,url:"https://fingerpan.com/",type:"external"},
+{name:"Farmer ID / किसान कार्ड",category:"Farmer",charge:0,url:"https://upfr.agristack.gov.in/farmer-registry-up/#/",type:"external"},
+{name:"Farmer ID PVC Card",category:"Farmer",charge:25,type:"order"},
+{name:"PAN Card Services",category:"PAN",charge:0,url:"https://www.incometax.gov.in/",type:"external"},
+{name:"Aadhaar Services",category:"Aadhaar",charge:0,url:"https://uidai.gov.in/",type:"external"},
+{name:"Aadhaar PVC",category:"Aadhaar",charge:0,url:"https://uidai.gov.in/",type:"external"},
+{name:"Voter ID Services",category:"Voter",charge:0,url:"https://voters.eci.gov.in/",type:"external"},
+{name:"Ayushman Card",category:"Health",charge:0,url:"https://beneficiary.nha.gov.in/",type:"external"},
+{name:"Ration Card",category:"Ration",charge:0,url:"https://nfsa.gov.in/",type:"external"},
+{name:"Driving Licence",category:"Vehicle",charge:0,url:"https://parivahan.gov.in/",type:"external"},
+{name:"Vehicle Services",category:"Vehicle",charge:0,url:"https://parivahan.gov.in/",type:"external"},
+{name:"GST Services",category:"Business",charge:0,url:"https://www.gst.gov.in/",type:"external"},
+{name:"Udyam Registration",category:"Business",charge:0,url:"https://udyamregistration.gov.in/",type:"external"},
+{name:"E-Shram Card",category:"Labour",charge:0,url:"https://eshram.gov.in/",type:"external"},
+{name:"Birth Certificate",category:"Certificate",charge:0,url:"https://dc.crsorgi.gov.in/",type:"external"},
+{name:"UP e-District Certificates",category:"Certificate",charge:0,url:"https://edistrict.up.gov.in/",type:"external"},
+{name:"Scholarship UP",category:"Education",charge:0,url:"https://scholarship.up.gov.in/",type:"external"},
+{name:"NTA Admit Card",category:"Education",charge:0,url:"https://nta.ac.in/",type:"external"},
+{name:"DigiLocker",category:"Document",charge:0,url:"https://www.digilocker.gov.in/",type:"external"},
+{name:"Passport Services",category:"Document",charge:0,url:"https://www.passportindia.gov.in/",type:"external"},
+{name:"Family ID Services",category:"Other",charge:0,url:"https://familyid.up.gov.in/",type:"external"},
+{name:"ABHA Card",category:"Health",charge:0,url:"https://abha.abdm.gov.in/",type:"external"},
+{name:"Online Form",category:"Other",charge:0,type:"order"},
+{name:"Document / PDF Print",category:"Print",charge:0,type:"order"},
+{name:"Passport Size Photo",category:"Photo",charge:0,type:"order"},
+{name:"Mobile Recharge",category:"Recharge",charge:0,type:"order"}
 ];
 
-let charges = {};
-services.forEach(s=>charges[s[0]]=0);
-
-function money(n){return "₹"+Number(n||0).toFixed(2)}
+function money(v){return "₹"+Number(v||0).toFixed(2)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function show(id){
-["loginBox","customerBox","adminBox"].forEach(x=>
-document.getElementById(x).classList.add("hidden"));
+["loginBox","customerBox","adminBox"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 }
 
-function renderServices(){
-let grid=document.getElementById("serviceGrid");
-let select=document.getElementById("serviceSelect");
-let admin=document.getElementById("priceService");
+function render(){
+const grid=document.getElementById("serviceGrid");
+const sel=document.getElementById("serviceSelect");
+const admin=document.getElementById("priceService");
 grid.innerHTML="";
-select.innerHTML='<option value="">सेवा चुनें</option>';
+sel.innerHTML='<option value="">सेवा चुनें</option>';
 admin.innerHTML="";
 services.forEach(s=>{
-let div=document.createElement("div");
-div.className="service";
-div.innerHTML="<b>"+s[0]+"</b><small>पोर्टल चार्ज: "+money(charges[s[0]])+"</small>";
-if(s[0]==="Farmer ID / किसान कार्ड"){
-div.innerHTML+='<br><a href="https://upfr.agristack.gov.in/" target="_blank" rel="noopener">Download ↗</a>';
-}
-grid.appendChild(div);
-let op=document.createElement("option");
-op.value=s[0];op.textContent=s[0];
-select.appendChild(op);
-let ap=document.createElement("option");
-ap.value=s[0];ap.textContent=s[0];
-admin.appendChild(ap);
+let charge=Number(charges[s.name]??s.charge??0);
+let d=document.createElement("div");
+d.className="service";
+d.innerHTML=`<b>${safe(s.name)}</b><small>${safe(s.category)}</small><span class="price">पोर्टल चार्ज: ${money(charge)}</span>`;
+let b=document.createElement("button");
+b.textContent=s.type==="external"?"वेबसाइट खोलें ↗":"ऑर्डर करें";
+b.onclick=()=>s.type==="external"?window.open(s.url,"_blank","noopener"):quickOrder(s.name);
+d.appendChild(b);
+grid.appendChild(d);
+let o=document.createElement("option");
+o.value=s.name;o.textContent=s.name;
+sel.appendChild(o);
+let a=document.createElement("option");
+a.value=s.name;a.textContent=s.name;
+admin.appendChild(a);
 });
 }
 
 async function loadPrices(){
-const {data,error}=await db.from("service_prices").select("*");
-if(error){console.log("Price table:",error.message);return}
+const {data,error}=await db.from("service_prices").select("service_name,amount");
+if(error){console.warn("Service prices:",error.message);render();return}
 (data||[]).forEach(r=>charges[r.service_name]=Number(r.amount));
-renderServices();
+render();
 }
 
 async function sendOTP(){
-let e=document.getElementById("email").value.trim();
-if(!e){alert("Gmail लिखें");return}
-const {error}=await db.auth.signInWithOtp({
-email:e,
-options:{shouldCreateUser:true}
-});
-document.getElementById("loginMsg").textContent=
-error?error.message:"OTP आपके Gmail पर भेज दिया गया है।";
+let email=document.getElementById("email").value.trim();
+if(!email){alert("Gmail लिखें");return}
+let {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+document.getElementById("loginMsg").textContent=error?"OTP Error: "+error.message:"OTP आपके Gmail पर भेज दिया गया है।";
 }
 
 async function verifyOTP(){
-let e=document.getElementById("email").value.trim();
+let email=document.getElementById("email").value.trim();
 let token=document.getElementById("otp").value.trim();
-const {data,error}=await db.auth.verifyOtp({
-email:e,token,type:"email"
-});
+if(!email||!token){alert("Gmail और OTP भरें");return}
+let {data,error}=await db.auth.verifyOtp({email,token,type:"email"});
 if(error){alert(error.message);return}
 currentUser=data.user;
-openDashboard();
+openCustomer();
 }
 
 async function adminLogin(){
-let email=document.getElementById("adminEmail").value.trim();
+let email=document.getElementById("adminEmail").value.trim().toLowerCase();
 let password=document.getElementById("adminPassword").value;
-if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-alert("Admin Gmail गलत है");return;
-}
-const {data,error}=await db.auth.signInWithPassword({
-email,password
-});
-if(error){alert(error.message);return}
+if(email!==ADMIN_EMAIL.toLowerCase()){alert("Admin Gmail गलत है");return}
+let {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){alert("Admin Login Error: "+error.message);return}
 currentUser=data.user;
 if(currentUser.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-alert("Admin access नहीं है");return;
+alert("Admin access नहीं है");return
 }
 show("adminBox");
-await allOrders();
+allOrders();
 }
 
-function openDashboard(){
-if(!currentUser)return;
-document.getElementById("customerEmail").textContent=currentUser.email;
+function openCustomer(){
+document.getElementById("customerEmail").textContent=currentUser.email||"";
 show("customerBox");
 }
 
@@ -302,110 +295,112 @@ show("loginBox");
 
 function showPrice(){
 let s=document.getElementById("serviceSelect").value;
-document.getElementById("servicePrice").textContent=money(charges[s]);
+let item=services.find(x=>x.name===s);
+document.getElementById("servicePrice").textContent=money(charges[s]??item?.charge??0);
+}
+
+function quickOrder(name){
+document.getElementById("serviceSelect").value=name;
+showPrice();
+document.getElementById("orderSection").scrollIntoView({behavior:"smooth"});
 }
 
 async function placeOrder(){
-if(!currentUser){alert("Login करें");return}
+if(!currentUser){alert("पहले Login करें");return}
 let name=document.getElementById("customerName").value.trim();
 let mobile=document.getElementById("mobile").value.trim();
 let service=document.getElementById("serviceSelect").value;
-let details=document.getElementById("details").value;
+let details=document.getElementById("details").value.trim();
 let gov=Number(document.getElementById("govFee").value||0);
-if(!name||!mobile||mobile.length!==10||!service){
-alert("सभी जरूरी जानकारी भरें");return;
-}
-let charge=Number(charges[service]||0);
-let order={
-order_number:"NPP"+Date.now(),
+let qty=Math.max(1,Number(document.getElementById("qty").value||1));
+if(!name||!/^[0-9]{10}$/.test(mobile)||!service){alert("नाम, 10 अंकों का मोबाइल और सेवा चुनें");return}
+let item=services.find(x=>x.name===service);
+let portal=Number(charges[service]??item?.charge??0);
+let orderNo="NPP"+Date.now();
+let total=portal*qty+gov;
+let payload={
+order_number:orderNo,
 customer_name:name,
-mobile,
+mobile:mobile,
 service_name:service,
 status:"नया ऑर्डर",
 user_id:currentUser.id,
-details:details+" | Portal charge: "+charge+" | Government fee: "+gov
+qty:qty,
+details:details+" | Portal charge/unit: "+portal+" | Government fee: "+gov+" | Estimated total: "+total
 };
-const {data,error}=await db.from("orders").insert(order).select();
-if(error){alert("Order Error: "+error.message);return}
-document.getElementById("orderMsg").textContent=
-"ऑर्डर जमा हो गया। Order No: "+data[0].order_number;
+let {data,error}=await db.from("orders").insert(payload).select();
+if(error){
+document.getElementById("orderMsg").textContent="Order Error: "+error.message;
+return
+}
+document.getElementById("orderMsg").textContent="ऑर्डर जमा हो गया। Order No: "+(data?.[0]?.order_number||orderNo);
 }
 
 async function myOrders(){
-let {data,error}=await db.from("orders")
-.select("*").eq("user_id",currentUser.id)
-.order("created_at",{ascending:false});
+let {data,error}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
 let box=document.getElementById("myOrderList");
-if(error){box.textContent=error.message;return}
-box.innerHTML=(data||[]).map(o=>
-`<div class="service">
-<b>${o.order_number||o.id}</b>
-${o.service_name||""}<br>
-Status: ${o.status||"नया ऑर्डर"}
-</div>`).join("")||"अभी कोई ऑर्डर नहीं है।";
+if(error){box.textContent="Error: "+error.message;return}
+box.innerHTML="";
+(data||[]).forEach(o=>{
+let d=document.createElement("div");d.className="service";
+d.innerHTML=`<b>${safe(o.order_number||o.order_no||o.id)}</b><small>${safe(o.service_name||o.services)}</small><span class="status">${safe(o.status||"नया ऑर्डर")}</span><small>${safe(o.details||"")}</small>`;
+box.appendChild(d);
+});
+if(!data?.length)box.textContent="अभी कोई ऑर्डर नहीं है।";
 }
 
 async function savePrice(){
 let service=document.getElementById("priceService").value;
 let amount=Number(document.getElementById("newPrice").value);
-if(!service||amount<0||!Number.isFinite(amount)){
-alert("सही चार्ज डालें");return;
-}
-const {error}=await db.from("service_prices").upsert({
-service_name:service,amount
-},{onConflict:"service_name"});
-if(error){alert(error.message);return}
+if(!service||!Number.isFinite(amount)||amount<0){alert("सही चार्ज डालें");return}
+let {error}=await db.from("service_prices").upsert({service_name:service,amount},{onConflict:"service_name"});
+if(error){alert("Price Error: "+error.message);return}
 charges[service]=amount;
-renderServices();
-document.getElementById("priceMsg").textContent=
-service+" का नया चार्ज "+money(amount)+" सेव हो गया।";
+render();
+document.getElementById("priceMsg").textContent=service+" का चार्ज "+money(amount)+" सेव हो गया।";
+document.getElementById("newPrice").value="";
 }
 
 async function allOrders(){
-let {data,error}=await db.from("orders")
-.select("*").order("created_at",{ascending:false});
+let {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
 let box=document.getElementById("adminOrders");
-if(error){box.textContent=error.message;return}
 box.innerHTML="";
+if(error){box.textContent="Orders Error: "+error.message;return}
 (data||[]).forEach(o=>{
-let div=document.createElement("div");
-div.className="service";
+let d=document.createElement("div");d.className="service";
 let title=document.createElement("b");
-title.textContent=(o.order_number||o.id)+" - "+(o.customer_name||"");
-let info=document.createElement("p");
-info.textContent=(o.mobile||"")+" | "+(o.service_name||"");
+title.textContent=(o.order_number||o.order_no||o.id)+" - "+(o.customer_name||o.name||"");
+let info=document.createElement("small");
+info.textContent=(o.mobile||o.phone||"")+" | "+(o.service_name||o.services||"");
 let status=document.createElement("select");
 ["नया ऑर्डर","स्वीकार किया","काम जारी","पूरा हुआ","रद्द"].forEach(s=>{
-let op=document.createElement("option");
-op.value=s;op.textContent=s;
-if(s===o.status)op.selected=true;
+let op=document.createElement("option");op.value=s;op.textContent=s;
+if(o.status===s)op.selected=true;
 status.appendChild(op);
 });
-let btn=document.createElement("button");
-btn.textContent="Status Update";
+let btn=document.createElement("button");btn.textContent="Status Update";
 btn.onclick=async()=>{
 let {error}=await db.from("orders").update({status:status.value}).eq("id",o.id);
-if(error)alert(error.message);
+if(error)alert("Update Error: "+error.message);
 else alert("Status Update हो गया!");
 };
-div.append(title,info,status,btn);
-box.appendChild(div);
+d.append(title,info,status,btn);box.appendChild(d);
 });
+if(!data?.length)box.textContent="अभी कोई ऑर्डर नहीं है।";
 }
 
 async function uploadDocument(){
+if(!currentUser){alert("Login करें");return}
 let file=document.getElementById("uploadFile").files[0];
 if(!file){alert("फाइल चुनें");return}
 if(file.size>10*1024*1024){alert("10 MB से छोटी फाइल चुनें");return}
-let path=currentUser.id+"/"+Date.now()+"_"+file.name;
+let path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 let {error}=await db.storage.from("Customer-files").upload(path,file);
-document.getElementById("uploadMsg").textContent=
-error?"Upload Error: "+error.message:"फाइल सफलतापूर्वक अपलोड हो गई।";
+document.getElementById("uploadMsg").textContent=error?"Upload Error: "+error.message:"फाइल अपलोड हो गई।";
 }
 
 document.getElementById("photoFile").addEventListener("change",e=>{
-let file=e.target.files[0];
-if(!file)return;
+let file=e.target.files[0];if(!file)return;
 let img=new Image();
 img.onload=()=>{photoImage=img};
 img.src=URL.createObjectURL(file);
@@ -413,33 +408,27 @@ img.src=URL.createObjectURL(file);
 
 function makePhoto(){
 if(!photoImage){alert("पहले फोटो चुनें");return}
-let c=document.getElementById("photoCanvas");
-let ctx=c.getContext("2d");
+let c=document.getElementById("photoCanvas"),ctx=c.getContext("2d");
 ctx.fillStyle=document.getElementById("bgColor").value;
 ctx.fillRect(0,0,c.width,c.height);
 let ratio=Math.min(c.width/photoImage.width,c.height/photoImage.height);
 let w=photoImage.width*ratio,h=photoImage.height*ratio;
 ctx.drawImage(photoImage,(c.width-w)/2,(c.height-h)/2,w,h);
 }
-
 function downloadPhoto(){
-let c=document.getElementById("photoCanvas");
-let a=document.createElement("a");
-a.download="Naman-Passport-Photo.jpg";
-a.href=c.toDataURL("image/jpeg",.95);
-a.click();
+let c=document.getElementById("photoCanvas"),a=document.createElement("a");
+a.download="Naman-Passport-Photo.jpg";a.href=c.toDataURL("image/jpeg",.95);a.click();
 }
 
-renderServices();
+render();
 loadPrices();
 
-db.auth.getSession().then(({data})=>{
-if(data.session){
+db.auth.getSession().then(({data,error})=>{
+if(error||!data.session)return;
 currentUser=data.session.user;
-if(currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+if(currentUser.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
 show("adminBox");allOrders();
-}else openDashboard();
-}
+}else openCustomer();
 });
 </script>
 </body>
